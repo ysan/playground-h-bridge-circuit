@@ -20,7 +20,8 @@
  *   1-9  : PWM。デューティを 10%〜90% で固定 (約19.5kHz)
  *   p    : PWM スイープを1往復 (10% -> 90% -> 10%、各1秒)
  *   v    : ボリュームモード。PA6 のボリュームでデューティを 0〜90% で変える
- *          (5% 未満は全OFF。急に回しても 10ms ごとに 1% ずつしか変えない)
+ *          (5% 未満で全OFF、止まっているときは 8% 以上で回り始める。
+ *           急に回しても 10ms ごとに 1% ずつしか変えない)
  *   ?    : コマンドの一覧と状態を表示
  * テスト (h, s, p) とボリュームモード (v) の実行中に何かキーを押すと、全OFFにして止まる
  * (そのキーはコマンドとして実行しない)。
@@ -52,7 +53,8 @@
 
 #define POT_STEP_MS     10u   /* ボリュームモードで、ADC を読んでデューティを動かす間隔 */
 #define POT_PRINT_STEPS 20u   /* 何回ごとに表示するか (20 x 10ms = 0.2秒) */
-#define POT_OFF_PCT     5u    /* これ未満は全OFF (0 付近の遊びと合わせて、確実に止める) */
+#define POT_OFF_PCT     5u    /* 回っているとき、これ未満になったら全OFF */
+#define POT_ON_PCT      8u    /* 止まっているとき、これ以上になるまで回し始めない (ヒステリシス) */
 
 #define LED_LEVEL_LOW_ON  16   /* 低側のみON のときの PA3 の明るさ (0..255) */
 #define LED_LEVEL_HIGH_ON 255  /* 高側ON のとき */
@@ -333,7 +335,11 @@ static void hpulse_enter(uint8_t s)
  * 今のデューティは、目標に向かって 1回に 1% ずつしか動かさない。止まったモーターに
  * いきなり高いデューティがかかって、回り始めの大きな電流 (2〜4A) が流れるのを防ぐ。
  * 急に下げたときに、モーターが発電して電源へ押し戻す電流 (回生) も小さくなる。
- * POT_OFF_PCT 未満は全OFF。表示は pwm_duty() を使わずに、0.2秒ごとにまとめて出す。
+ * 止める・回し始めるしきい値にはヒステリシスを持たせる。回っているときは POT_OFF_PCT
+ * 未満で全OFF、止まっているときは POT_ON_PCT 以上になるまで回し始めない。しきい値が
+ * 1つだけだと、ボリュームがその付近にあるとき、雑音で全OFF と PWM の開始をくり返し、
+ * 開始のたびの低側 ON (C_boot の充電、5ms) が、惰性で回るモーターにブレーキをかける。
+ * 表示は pwm_duty() を使わずに、0.2秒ごとにまとめて出す。
  */
 static unsigned pot_pct;       /* 今のデューティ (%) */
 
@@ -357,7 +363,7 @@ static void pot_step(void)
 {
   uint16_t adc = adc_read();
   unsigned target = (uint32_t)adc * DUTY_MAX_PCT / 1023;
-  if (target < POT_OFF_PCT)
+  if (target < (pwm_running ? POT_OFF_PCT : POT_ON_PCT))
     target = 0;
 
   if (pot_pct < target)
@@ -424,7 +430,7 @@ static void print_help(void)
   printf(" s    : run the static test once\n");
   printf(" 1-9  : PWM, fixed duty 10-90%%\n");
   printf(" p    : PWM sweep (10%% -> 90%% -> 10%%)\n");
-  printf(" v    : pot mode, duty 0-90%% from the pot on PA6 (below 5%%: all OFF)\n");
+  printf(" v    : pot mode, duty 0-90%% from the pot on PA6 (off below 5%%, starts at 8%%)\n");
   printf(" ?    : show this help\n");
   printf("Press any key during a test or the pot mode to stop it (all OFF)\n");
   printf("LED: PA2 blinks while running, PA3 shows the state (brightness = duty in PWM)\n");
