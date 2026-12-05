@@ -20,7 +20,7 @@ AI との対話で作った説明には、誤りが含まれる可能性があ�
 | 00 | 開発環境の確認 (LED点滅、UART、メモリ配置、オシロ) | - | [firmware/00-blink](firmware/00-blink)、[firmware/00-uart](firmware/00-uart) | [docs/00-setup.md](docs/00-setup.md)、[docs/00-uart.md](docs/00-uart.md)、[docs/00-memory-map.md](docs/00-memory-map.md)、[docs/00-oscilloscope.md](docs/00-oscilloscope.md) |
 | 01 | Hブリッジの基礎と、PWM・ADC の練習 (PA3 の LED のフェード、ボリュームの読み取り) | - | [firmware/01-pwm-led](firmware/01-pwm-led)、[firmware/01-pwm-led-intr](firmware/01-pwm-led-intr)、[firmware/01-adc-pot](firmware/01-adc-pot) | [docs/01-h-bridge-basics.md](docs/01-h-bridge-basics.md) |
 | 02 | ハーフブリッジ (IRS2003 + 2SK4017)。モーターを一方向に回す | 段階 3 (モーター) まで確認済み | [firmware/02-half-bridge](firmware/02-half-bridge) (段階 3 まで動作確認) | [docs/02-half-bridge.md](docs/02-half-bridge.md)、[docs/02-half-bridge-firmware.md](docs/02-half-bridge-firmware.md) (ファームウェアの作り)、[docs/02-half-bridge-test.md](docs/02-half-bridge-test.md) (動作確認) |
-| 03 | Hブリッジ (ハーフブリッジ2組) と、モーターの正転・逆転・ブレーキ | 未着手 | 未着手 | 未着手 |
+| 03 | Hブリッジ (ハーフブリッジ2組) と、モーターの正転・逆転・ブレーキ | 2組目 (B) の段階 1 を確認済み | [firmware/03-h-bridge](firmware/03-h-bridge) (A と B を1組ずつ動かす段階) | [docs/03-h-bridge.md](docs/03-h-bridge.md)、[docs/03-h-bridge-test.md](docs/03-h-bridge-test.md) (動作確認) |
 | 04 | PWMによる速度制御 (TCA0)。Sign-Magnitude と Lock-Antiphase の比較 | - | 未着手 | 未着手 |
 | 05 | 電流検出・エンコーダによるフィードバック制御 (PID)。速度制御から位置制御へ (エンコーダ付きのモーターを別に用意する予定) | 未着手 | 未着手 | 未着手 |
 
