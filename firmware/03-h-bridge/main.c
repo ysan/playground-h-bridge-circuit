@@ -1,9 +1,10 @@
 /*
  * 03-h-bridge: IRS2003S + 2SK4017 のハーフブリッジ2組 (A、B) で、Hブリッジを作る。
  *
- * 今は、A と B を1組ずつ確かめる段階。02-half-bridge のコマンドを、選んだ組に対して実行する。
- * 選んでいない組は、全OFF のまま。モーターを A と B の中点の間につないで、正転・逆転・
- * ブレーキを行うコマンドは、B の確認が終わってから足す。
+ * モードは2つ。
+ *   モーターのモード (起動直後): モーターを A と B の中点の間につないで回す。
+ *   1組ずつのモード (a, b で入る): 02-half-bridge のコマンドを、選んだ組に対して実行する。
+ *     選んでいない組は、全OFF のまま。B の確認などに使う。
  *
  * 配線 (docs/03-h-bridge.md 参照):
  *   A: PA4 (TCA0 WO4, HCMP1) -> IRS2003 (A) HIN   PA5 (TCA0 WO5, HCMP2) -> IRS2003 (A) /LIN
@@ -17,19 +18,28 @@
  * 待機状態は、A も B も HIN=0, /LIN=1 で、上下とも OFF。起動直後は全OFFで、コマンドを待つ。
  *
  * コマンド (1文字):
- *   a, b : 操作する組を選ぶ (両方を全OFF にしてから切り替える)。起動直後は A
+ * [モーターのモード] f, r, k で入る
+ *   f, r : 正転 (A: PWM、B: 低側ON) / 逆転 (B: PWM、A: 低側ON)
+ *   k    : ブレーキ (A も B も低側ON)
+ *   o    : フリー (すぐに全OFF)
+ *   + -  : 目標のデューティを 1% 上げる / 下げる
+ *   1-9  : 目標のデューティを 10%〜90% に。0 で目標 0% (なめらかに減速して止まる)
+ *   v    : PA6 のボリュームで目標を決める (もう一度押すと、やめる)
+ *   今のデューティは、目標に向かって 10ms ごとに 1% ずつ動く。
+ *   5% 未満で全OFF、止まっているときは 8% 以上で回し始める。
+ *   向きを変えるときは、0% まで下げて止め、0.5秒待ってから、新しい向きで回し始める。
+ * [1組ずつのモード] a, b で入る
+ *   a, b : 操作する組を選ぶ (両方を全OFF にしてから切り替える)
  *   o, 0 : 全OFF (A と B の両方)
  *   l    : 低側のみON
  *   h    : 高側パルスを1回 (低側5msで C_boot を充電 -> 高側10ms)
  *   s    : 静的テストを1周 (全OFF -> 低側のみON -> 全OFF -> 高側パルス20回 -> 全OFF)
- *   1-9  : PWM。デューティを 10%〜90% で固定 (約19.5kHz)
+ *   1-9  : PWM。デューティを 10%〜90% で固定 (約19.5kHz)。すぐにそのデューティになる
  *   p    : PWM スイープを1往復 (10% -> 90% -> 10%、各1秒)
  *   v    : ボリュームモード。PA6 のボリュームでデューティを 0〜90% で変える
- *          (5% 未満で全OFF、止まっているときは 8% 以上で回り始める。
- *           急に回しても 10ms ごとに 1% ずつしか変えない)
- *   ?    : コマンドの一覧と状態を表示
- * 段階を追うコマンド (h, s, p, v) の実行中に何かキーを押すと、全OFFにして止まる
- * (そのキーはコマンドとしては実行しない)。
+ *   段階を追うコマンド (h, s, p, v) の実行中に何かキーを押すと、全OFFにして止まる
+ *   (そのキーはコマンドとしては実行しない)。
+ *   ?    : コマンドの一覧と状態を表示 (どちらのモードでも)
  *
  * TCA0 は分割モード (8bit x 2)。A は上位のカウンタ (WO3〜WO5)、B は下位のカウンタ
  * (WO0〜WO2) を使う。2つのカウンタは同じクロック (20MHz / 4) で、周期も同じ 256。
@@ -57,6 +67,11 @@
 #define POT_PRINT_STEPS 20u   /* 何回ごとに表示するか (20 x 10ms = 0.2秒) */
 #define POT_OFF_PCT     5u    /* 回っているとき、これ未満になったら全OFF */
 #define POT_ON_PCT      8u    /* 止まっているとき、これ以上になるまで回し始めない (ヒステリシス) */
+
+#define MOTOR_STEP_MS   10u   /* モーターのモードで、今のデューティを目標に近づける間隔 */
+#define MOTOR_PRINT_MS  200u  /* モーターのモードで、動いている間に表示する間隔 */
+#define MOTOR_START_PCT 10u   /* f / r で回し始めるときの目標 (目標が 0 のとき) */
+#define MOTOR_DIR_WAIT_MS 500u /* 向きを変えるとき、止めてから次の向きで回し始めるまで待つ時間 */
 
 #define LED_LEVEL_LOW_ON  16   /* 低側のみON のときの PA3 の明るさ (0..255) */
 #define LED_LEVEL_HIGH_ON 255  /* 高側ON のとき */
@@ -470,6 +485,215 @@ static void seq_abort(void)
   printf("test aborted -> state: all OFF\n");
 }
 
+/* ---------------------------------------------------------------- モーターのモード (Hブリッジ) */
+
+/*
+ * モーターを A と B の中点の間につないで回す (Sign-Magnitude)。
+ *   正転 (+1): A を PWM、B を低側 ON。電流は A -> モーター -> B
+ *   逆転 (-1): B を PWM、A を低側 ON。電流は B -> モーター -> A
+ *   ブレーキ : A も B も低側 ON (両端を GND で短絡)
+ *   フリー   : A も B も全OFF
+ *
+ * キーで変えるのは「目標のデューティ」だけ。今のデューティは、10ms ごとに 1% ずつ
+ * 目標に近づける (+ / - を押しっぱなしにすると、ボリュームを回すように変わる)。
+ * 止める・回し始めるしきい値は、ボリュームモードと同じヒステリシス
+ * (回っているときは 5% 未満で全OFF、止まっているときは 8% 以上で回し始める)。
+ * 向きを変えるときは、0% まで下げて全OFF にし、MOTOR_DIR_WAIT_MS 待ってから、
+ * 新しい向きで回し始める。回ったまま逆向きの電圧をかけると、逆起電力と電源の電圧が
+ * 足し合わさって、大きな電流が流れるため。
+ * 段階を追うコマンド (h, s, p, v) と違い、キーを押しても止まらない。
+ */
+typedef enum { MODE_MOTOR, MODE_HALF } mode_t;
+typedef enum { MS_COAST, MS_RUN, MS_BRAKE, MS_DIR_WAIT } mstate_t;
+
+static mode_t   mode = MODE_MOTOR;
+static mstate_t mstate = MS_COAST;
+static int8_t   dir_now;       /* 今、回している向き (+1 正転、-1 逆転、0 なし) */
+static int8_t   dir_req;       /* 指示された向き */
+static unsigned m_target;      /* 目標のデューティ (%) */
+static unsigned m_duty;        /* 今のデューティ (%) */
+static bool     m_pot;         /* ボリュームで目標を決めるか */
+static uint32_t m_next;        /* 次に処理する時刻 (ms) */
+static uint32_t m_print;       /* 次に表示する時刻 (ms) */
+
+static const char *dir_name(int8_t d)
+{
+  return d > 0 ? "fwd" : (d < 0 ? "rev" : "-");
+}
+
+static void motor_print(void)
+{
+  const char *st = mstate == MS_RUN ? "run" : mstate == MS_BRAKE ? "brake"
+                 : mstate == MS_DIR_WAIT ? "wait" : "coast";
+  printf("motor: %s dir=%s target=%2u%% duty=%2u%%%s\n", st, dir_name(dir_req),
+         m_target, m_duty, m_pot ? " (pot)" : "");
+}
+
+/* PWM 側と、低側 ON にしておく側を、向きから決める */
+static hb_t *pwm_side(int8_t d) { return d > 0 ? &hb_a : &hb_b; }
+static hb_t *low_side(int8_t d) { return d > 0 ? &hb_b : &hb_a; }
+
+static void motor_coast(void)
+{
+  all_off();
+  mstate = MS_COAST;
+  dir_now = 0;
+  m_duty = 0;
+}
+
+static void motor_start(void)
+{
+  hb_t *p = pwm_side(dir_req), *l = low_side(dir_req);
+  bridge_low_on(l);                     /* もう片方を GND につないでおく */
+  pwm_start(p, pct_to_cmp(m_duty));     /* PWM 側は、C_boot を充電してから PWM */
+  led_state(pct_to_cmp(m_duty));
+  dir_now = dir_req;
+  mstate = MS_RUN;
+}
+
+/* 10ms ごとに呼ぶ */
+static void motor_step(void)
+{
+  if (m_pot) {
+    unsigned t = (uint32_t)adc_read() * DUTY_MAX_PCT / 1023;
+    m_target = t;
+  }
+  switch (mstate) {
+  case MS_BRAKE:
+    return;
+  case MS_DIR_WAIT:
+    if ((int32_t)(millis() - m_next) < 0)
+      return;
+    mstate = MS_COAST;                  /* 待ち終わり。下で、新しい向きで回し始める */
+    break;
+  default:
+    break;
+  }
+
+  /* 向きを変えるときは、目標を 0 とみなして下げる */
+  unsigned target = (mstate == MS_RUN && dir_now != dir_req) ? 0 : m_target;
+  if (dir_req == 0)
+    target = 0;
+  if (m_duty < target)
+    m_duty++;
+  else if (m_duty > target)
+    m_duty--;
+
+  if (mstate == MS_RUN) {
+    if (m_duty < POT_OFF_PCT) {         /* 止める */
+      bool changing = (dir_now != dir_req) && dir_req != 0;
+      motor_coast();
+      if (changing) {
+        mstate = MS_DIR_WAIT;           /* 惰性で止まるのを待ってから、新しい向きへ */
+        m_next = millis() + MOTOR_DIR_WAIT_MS;
+      }
+      motor_print();
+      return;
+    }
+    hb_t *p = pwm_side(dir_now);
+    pwm_set(p, pct_to_cmp(m_duty));
+    p->duty_pct_now = m_duty;
+    led_state(pct_to_cmp(m_duty));
+  } else if (mstate == MS_COAST && dir_req != 0) {
+    if (m_duty >= POT_ON_PCT) {         /* 回し始める */
+      motor_start();
+      motor_print();
+    }
+  }
+}
+
+static void motor_poll(void)
+{
+  if (mode != MODE_MOTOR || (int32_t)(millis() - m_next) < 0)
+    return;
+  if (mstate != MS_DIR_WAIT)
+    m_next = millis() + MOTOR_STEP_MS;
+  motor_step();
+  if ((mstate == MS_RUN || m_pot) && (int32_t)(millis() - m_print) >= 0) {
+    m_print = millis() + MOTOR_PRINT_MS;
+    if (m_duty != m_target || m_pot)
+      motor_print();
+  }
+}
+
+static void motor_enter(void)
+{
+  if (mode != MODE_MOTOR) {
+    all_off();
+    mode = MODE_MOTOR;
+    mstate = MS_COAST;
+    dir_now = dir_req = 0;
+    m_target = m_duty = 0;
+    m_pot = false;
+    printf("mode: motor (A-B H-bridge)\n");
+  }
+}
+
+static void motor_dir(int8_t d)
+{
+  motor_enter();
+  if (mstate == MS_BRAKE) {             /* ブレーキからは、いったん全OFF にしてから */
+    motor_coast();
+  }
+  dir_req = d;
+  if (m_target < POT_ON_PCT && !m_pot)
+    m_target = MOTOR_START_PCT;
+  motor_print();
+}
+
+static void motor_brake(void)
+{
+  motor_enter();
+  m_pot = false;
+  m_target = m_duty = 0;
+  dir_req = dir_now = 0;
+  bridge_low_on(&hb_a);
+  bridge_low_on(&hb_b);
+  mstate = MS_BRAKE;
+  motor_print();
+}
+
+static void motor_free(void)
+{
+  m_pot = false;
+  m_target = 0;
+  dir_req = 0;
+  motor_coast();
+  motor_print();
+}
+
+static void motor_set_target(int t)
+{
+  if (t < 0) t = 0;
+  if (t > (int)DUTY_MAX_PCT) t = DUTY_MAX_PCT;
+  m_pot = false;
+  m_target = t;
+  if (dir_req == 0 && t > 0)
+    printf("press f (forward) or r (reverse) to choose the direction\n");
+  motor_print();
+}
+
+static void handle_motor(int c)
+{
+  switch (c) {
+  case 'f': motor_dir(+1); break;
+  case 'r': motor_dir(-1); break;
+  case 'k': motor_brake(); break;
+  case 'o': motor_free(); break;
+  case '0': motor_set_target(0); break;
+  case '+': case '=': motor_set_target((int)m_target + 1); break;
+  case '-': motor_set_target((int)m_target - 1); break;
+  case 'v':
+    m_pot = !m_pot;
+    printf("pot control: %s\n", m_pot ? "on (the pot sets the target)" : "off");
+    break;
+  default:
+    if (c >= '1' && c <= '9')
+      motor_set_target((c - '0') * 10);
+    break;
+  }
+}
+
 /* ---------------------------------------------------------------- コマンド */
 
 static void print_state(const hb_t *h)
@@ -483,32 +707,62 @@ static void print_state(const hb_t *h)
 static void print_help(void)
 {
   printf("\n--- 03-h-bridge commands ---\n");
-  printf(" a, b : select half-bridge A or B (both all OFF first)\n");
-  printf(" o, 0 : all OFF (A and B)\n");
-  printf(" l    : low side ON\n");
-  printf(" h    : one high side pulse (low 5 ms -> high 10 ms)\n");
-  printf(" s    : run the static test once\n");
-  printf(" 1-9  : PWM, fixed duty 10-90%%\n");
-  printf(" p    : PWM sweep (10%% -> 90%% -> 10%%)\n");
-  printf(" v    : pot mode, duty 0-90%% from the pot on PA6 (off below 5%%, starts at 8%%)\n");
+  printf("[motor mode] motor between A and B\n");
+  printf(" f, r : forward (A: PWM, B: low ON) / reverse (B: PWM, A: low ON)\n");
+  printf(" k    : brake (A and B: low ON)\n");
+  printf(" o    : free (all OFF now)\n");
+  printf(" + -  : target duty +1%% / -1%%\n");
+  printf(" 1-9  : target duty 10-90%%,  0: target 0%% (slow down and stop)\n");
+  printf(" v    : pot on PA6 sets the target (on / off)\n");
+  printf(" the duty moves to the target by 1%% every 10 ms\n");
+  printf(" off below 5%%, starts at 8%%. direction change: stop -> wait 0.5 s -> start\n");
+  printf("[half-bridge mode] test A or B alone (same as 02)\n");
+  printf(" a, b : select A or B (both all OFF first)\n");
+  printf(" o, 0 : all OFF   l: low side ON   h: high side pulse   s: static test\n");
+  printf(" 1-9  : PWM 10-90%% now   p: PWM sweep   v: pot mode\n");
+  printf(" press any key during h, s, p or v to stop it (all OFF)\n");
   printf(" ?    : show this help\n");
-  printf("l, h, s, 1-9, p, v act on the selected half-bridge\n");
-  printf("Press any key during h, s, p or v to stop it (all OFF)\n");
-  printf("LED: PA2 blinks while running, PA3 shows the state of the selected one\n");
-  printf("selected: %c\n", sel->name);
-  print_state(&hb_a);
-  print_state(&hb_b);
+  if (mode == MODE_MOTOR) {
+    printf("mode: motor\n");
+    motor_print();
+  } else {
+    printf("mode: half-bridge, selected: %c\n", sel->name);
+    print_state(&hb_a);
+    print_state(&hb_b);
+  }
 }
 
 static void select_bridge(hb_t *h)
 {
   all_off();                  /* 切り替える前に、両方を全OFF にする */
+  mode = MODE_HALF;
+  m_pot = false;
+  mstate = MS_COAST;
+  dir_now = dir_req = 0;
+  m_target = m_duty = 0;
   sel = h;
   printf("selected: %c (A and B all OFF)\n", h->name);
 }
 
 static void handle(int c)
 {
+  if (c == '\r' || c == '\n')
+    return;
+  if (c == '?') {
+    print_help();
+    return;
+  }
+  if (c == 'f' || c == 'r' || c == 'k') {   /* モーターのモードに入る */
+    handle_motor(c);
+    return;
+  }
+  if (mode == MODE_MOTOR && c != 'a' && c != 'b') {
+    if (c == 'l' || c == 'h' || c == 's' || c == 'p')
+      printf("'%c' is a half-bridge test: press a or b first\n", c);
+    else
+      handle_motor(c);
+    return;
+  }
   switch (c) {
   case 'a': select_bridge(&hb_a); break;
   case 'b': select_bridge(&hb_b); break;
@@ -567,5 +821,6 @@ int main(void)
         handle(c);
     }
     seq_poll();
+    motor_poll();
   }
 }
