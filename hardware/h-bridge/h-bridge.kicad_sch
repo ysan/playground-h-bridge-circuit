@@ -1,0 +1,16 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "ebd31a3c-1c42-487e-9953-1e2be5bc513f")
+	(paper "A4")
+	(title_block
+		(title "H-bridge (03)")
+	)
+	(lib_symbols)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

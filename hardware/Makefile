@@ -1,0 +1,39 @@
+# KiCad の出力を、コンテナの kicad-cli で行う。
+#
+#   make erc      回路図のチェック (ERC)。結果は out/<名前>-erc.rpt
+#   make pdf      回路図を PDF にする。out/<名前>-sch.pdf
+#   make upgrade  回路図のファイルを、KiCad の最新の形式に上げる
+#   make clean    out/ を消す
+#
+# プロジェクトを選ぶ: make erc PROJECT=h-bridge (既定は h-bridge)
+#
+# ホストの KiCad (Flatpak) と、コンテナの kicad-cli は、同じ版にそろえる。
+# KiCad のファイルの形式は版で変わり、新しい版で保存したファイルは、古い版では開けない。
+
+KICAD_IMAGE ?= kicad/kicad:10.0.8
+PROJECT     ?= h-bridge
+
+SCH := $(PROJECT)/$(PROJECT).kicad_sch
+OUT := out
+
+# リポジトリの hardware/ を /work として見せる。:Z は SELinux 用 (SELinux のない環境では無視される)。
+# コンテナの中のユーザーは uid 1000 なので、ホストの uid が 1000 なら、出力のファイルの持ち主もそろう。
+KICAD_CLI := docker run --rm -v "$(CURDIR)":/work:Z -w /work $(KICAD_IMAGE) kicad-cli
+
+.PHONY: erc pdf upgrade clean
+
+$(OUT):
+	mkdir -p $(OUT)
+
+erc: | $(OUT)
+	$(KICAD_CLI) sch erc --severity-all --exit-code-violations \
+	  -o $(OUT)/$(PROJECT)-erc.rpt $(SCH)
+
+pdf: | $(OUT)
+	$(KICAD_CLI) sch export pdf -o $(OUT)/$(PROJECT)-sch.pdf $(SCH)
+
+upgrade:
+	$(KICAD_CLI) sch upgrade $(SCH)
+
+clean:
+	rm -rf $(OUT)

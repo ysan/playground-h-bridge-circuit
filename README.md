@@ -52,7 +52,7 @@ firmware/   ATtiny1604のファームウェア (テーマごとにディレク�
   common.mk   共通のビルド設定
   common/     共通の部品 (UART など)
 docs/       解説資料
-hardware/   回路図・基板データ (予定: KiCad)
+hardware/   回路図・基板データ (KiCad。準備中)
 tools/      資料の図の生成と、オシロの画面の取り込みのスクリプト
 ```
 
@@ -63,6 +63,57 @@ tools/      資料の図の生成と、オシロの画面の取り込みのス�
 - ビルド: avr-gcc / avr-libc (2.1以降が必要)。Dockerイメージで用意しています
 
 セットアップの詳細は [docs/00-setup.md](docs/00-setup.md) を参照してください。
+
+### 回路図と基板 (KiCad、準備中)
+
+`hardware/` に、KiCad で回路図と基板を作る予定です。最初は 03 の Hブリッジ (ハーフブリッジ2組と ATtiny1604) の回路図から始め、後からエンコーダや電流のセンサーを足していきます。
+
+| | どこで | 使うもの |
+|---|---|---|
+| GUI | ホスト | KiCad 10.0.8 (Flatpak) |
+| CLI | コンテナ | `kicad-cli` (Docker イメージ `kicad/kicad:10.0.8`) |
+
+```sh
+# ホストに KiCad (GUI) を入れる
+flatpak install flathub org.kicad.KiCad
+
+# kicad-cli のコンテナのイメージを取ってくる (数 GB)
+docker pull kicad/kicad:10.0.8
+```
+
+- ホストとコンテナの KiCad は、**同じ版にそろえます**。KiCad のファイルの形式は版で変わり、新しい版で保存したファイルは、古い版では開けません。コンテナのタグは、`10.0` のような短い形ではなく、`10.0.8` と版まで書きます (短い形だと、後で中身が別の版に変わることがあるため)。
+- GUI をコンテナで動かすと、画面の受け渡しが面倒で、操作も重くなるので、GUI はホストで使います。出力はコンテナで行い、誰がいつ出しても、同じ版の KiCad で同じ結果になるようにします。
+
+作業の流れと、それぞれを GUI と CLI のどちらで行うかは、次のとおりです。
+
+| 順番 | 作業 | GUI / CLI |
+|---|---|---|
+| 1 | 回路図 (`.kicad_sch`) を作る | ― (テキストのファイルを直接書く) |
+| 2 | 回路図のチェック (ERC) | CLI: `kicad-cli sch erc` |
+| 3 | 回路図を PDF にして、見た目を確かめる | CLI: `kicad-cli sch export pdf` |
+| 4 | 回路図の見た目を整える | GUI (回路図エディタ) |
+| 5 | 部品の形 (フットプリント) の確認と割り当て | GUI (回路図エディタ) |
+| 6 | 基板に部品を置き、配線する | GUI (基板エディタ) |
+| 7 | 基板のチェック (DRC) | CLI: `kicad-cli pcb drc` |
+| 8 | ガーバー、ドリル、部品表を出す | CLI: `kicad-cli pcb export gerbers`、`export drill`、`sch export bom` |
+| 9 | ガーバーを見て確かめる | GUI (ガーバービューア) |
+
+回路図のファイルは、テキストで直接書くので、つながりは正しくても、見やすい配置になるとは限りません。配線の線より、同じ名前どうしがつながる「ネットラベル」を多く使い、4 で見た目を整えます。基板の配置と配線 (6) は、GUI で行います。
+
+CLI の作業は、`hardware/` で `make` を使います。`make` の中で、コンテナの `kicad-cli` を動かします。
+
+```sh
+cd hardware
+make erc       # 回路図のチェック (ERC)。結果は out/h-bridge-erc.rpt
+make pdf       # 回路図を PDF にする。out/h-bridge-sch.pdf
+make upgrade   # 回路図のファイルを、KiCad の最新の形式に上げる
+make clean     # out/ を消す
+```
+
+- 出力は `hardware/out/` に置きます。`out/` は git に入れません。
+- プロジェクトは `hardware/<名前>/<名前>.kicad_sch` の形で置き、`make erc PROJECT=<名前>` で選びます (既定は `h-bridge`)。
+- コンテナのイメージは、`make` の `KICAD_IMAGE` で決めています (既定は `kicad/kicad:10.0.8`)。KiCad の版を上げるときは、ここと、ホストの Flatpak の版を、一緒に上げます。
+- 基板のチェック (DRC) とガーバーの出力のコマンドは、基板を作るときに足します。
 
 ## クイックスタート
 
