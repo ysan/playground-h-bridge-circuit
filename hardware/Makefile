@@ -2,6 +2,8 @@
 #
 #   make erc      回路図のチェック (ERC)。結果は out/<名前>-erc.rpt
 #   make pdf      回路図を PDF にする。out/<名前>-sch.pdf
+#   make netlist  ネットリスト (どのピンがどのネットにつながっているか) を出す。
+#                 out/<名前>.net と、ネットごとの一覧 out/<名前>-nets.txt
 #   make upgrade  回路図のファイルを、KiCad の最新の形式に上げる
 #   make clean    out/ を消す
 #
@@ -20,7 +22,7 @@ OUT := out
 # コンテナの中のユーザーは uid 1000 なので、ホストの uid が 1000 なら、出力のファイルの持ち主もそろう。
 KICAD_CLI := docker run --rm -v "$(CURDIR)":/work:Z -w /work $(KICAD_IMAGE) kicad-cli
 
-.PHONY: erc pdf upgrade clean
+.PHONY: erc pdf netlist upgrade clean
 
 $(OUT):
 	mkdir -p $(OUT)
@@ -31,6 +33,11 @@ erc: | $(OUT)
 
 pdf: | $(OUT)
 	$(KICAD_CLI) sch export pdf -o $(OUT)/$(PROJECT)-sch.pdf $(SCH)
+
+netlist: | $(OUT)
+	$(KICAD_CLI) sch export netlist --format kicadsexpr -o $(OUT)/$(PROJECT).net $(SCH)
+	python3 netlist_summary.py $(OUT)/$(PROJECT).net > $(OUT)/$(PROJECT)-nets.txt
+	@echo "Saved net summary to $(OUT)/$(PROJECT)-nets.txt"
 
 upgrade:
 	$(KICAD_CLI) sch upgrade $(SCH)

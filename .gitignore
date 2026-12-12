@@ -16,6 +16,8 @@ compile_commands.json
 *.kicad_prl
 fp-info-cache
 _autosave-*
+*.lck
+.history/
 
 # KiCad の出力 (make erc / make pdf などで作る)
 hardware/out/
