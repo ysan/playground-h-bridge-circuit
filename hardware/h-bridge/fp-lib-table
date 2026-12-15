@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "h-bridge")(type "KiCad")(uri "${KIPRJMOD}/h-bridge.pretty")(options "")(descr "Footprints for this project"))
+)
