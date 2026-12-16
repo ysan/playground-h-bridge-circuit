@@ -4019,16 +4019,6 @@
 	)
 	(wire
 		(pts
-			(xy 375.92 53.34) (xy 373.38 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "03abca71-2806-5186-8c9c-ed5e8bff7ee4")
-	)
-	(wire
-		(pts
 			(xy 121.92 81.28) (xy 124.46 81.28)
 		)
 		(stroke
@@ -4096,16 +4086,6 @@
 			(type default)
 		)
 		(uuid "0ba97e78-5f54-59a4-a553-1580018adc28")
-	)
-	(wire
-		(pts
-			(xy 375.92 83.82) (xy 373.38 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "112fdd0b-eb3e-53a4-b597-69990f4a6aea")
 	)
 	(wire
 		(pts
@@ -4296,16 +4276,6 @@
 			(type default)
 		)
 		(uuid "3039fcd6-e01a-53b5-8949-a227ce296ca2")
-	)
-	(wire
-		(pts
-			(xy 375.92 60.96) (xy 373.38 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "31c43c61-9881-594d-95d5-4649750252a4")
 	)
 	(wire
 		(pts
@@ -4576,16 +4546,6 @@
 			(type default)
 		)
 		(uuid "6a5d425b-8181-585c-88ba-07380f75f5b0")
-	)
-	(wire
-		(pts
-			(xy 375.92 76.2) (xy 373.38 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6bf5d074-6b3d-57e9-9192-a891dc3c2f07")
 	)
 	(wire
 		(pts
@@ -5029,16 +4989,6 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 76.2) (xy 332.74 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "93fca0f9-eccc-5f5c-83fb-4cb7ddd5f8a5")
-	)
-	(wire
-		(pts
 			(xy 25.4 134.62) (xy 35.56 134.62)
 		)
 		(stroke
@@ -5056,26 +5006,6 @@
 			(type default)
 		)
 		(uuid "97cd196e-46c2-54db-9c04-7c7f7a92f771")
-	)
-	(wire
-		(pts
-			(xy 335.28 99.06) (xy 332.74 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "986518a3-1b77-5d25-9d0b-5d788abfd8bc")
-	)
-	(wire
-		(pts
-			(xy 375.92 68.58) (xy 373.38 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9a6c96de-e6fc-5480-ae3f-d4b623025328")
 	)
 	(wire
 		(pts
@@ -5159,7 +5089,7 @@
 	)
 	(wire
 		(pts
-			(xy 375.92 106.68) (xy 373.38 106.68)
+			(xy 375.92 53.34) (xy 373.38 53.34)
 		)
 		(stroke
 			(width 0)
@@ -5176,16 +5106,6 @@
 			(type default)
 		)
 		(uuid "ac317b5a-9246-52d9-a104-a5fcbf5a7c6b")
-	)
-	(wire
-		(pts
-			(xy 335.28 60.96) (xy 332.74 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "afe83a0c-5dba-595c-a057-9f69ad0cf06c")
 	)
 	(wire
 		(pts
@@ -5329,16 +5249,6 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 68.58) (xy 332.74 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c4623bc1-df96-5b59-bd42-153546d448b5")
-	)
-	(wire
-		(pts
 			(xy 76.2 99.06) (xy 73.66 99.06)
 		)
 		(stroke
@@ -5406,16 +5316,6 @@
 			(type default)
 		)
 		(uuid "cd92d5d3-6f4f-56be-8811-804599de6df2")
-	)
-	(wire
-		(pts
-			(xy 335.28 91.44) (xy 332.74 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ce7e9866-7667-5dfd-b937-ef9941da0ae2")
 	)
 	(wire
 		(pts
@@ -5489,16 +5389,6 @@
 	)
 	(wire
 		(pts
-			(xy 375.92 99.06) (xy 373.38 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d43f8230-6334-5430-8ffa-f2dda5d982c3")
-	)
-	(wire
-		(pts
 			(xy 180.34 68.58) (xy 180.34 71.12)
 		)
 		(stroke
@@ -5566,16 +5456,6 @@
 			(type default)
 		)
 		(uuid "e95aaf71-4bf1-5672-9753-7d955a4799de")
-	)
-	(wire
-		(pts
-			(xy 375.92 91.44) (xy 373.38 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e9827af6-2dcd-52d7-992d-309cb8774425")
 	)
 	(wire
 		(pts
@@ -5719,16 +5599,6 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 83.82) (xy 332.74 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fc927fc3-9f5f-54b7-858d-759ea6d125ba")
-	)
-	(wire
-		(pts
 			(xy 35.56 142.24) (xy 35.56 144.78)
 		)
 		(stroke
@@ -5777,16 +5647,6 @@
 		)
 		(uuid "100369d2-3fad-55e8-90c6-f36abde5d6a1")
 	)
-	(label "~{LIN}_A"
-		(at 332.74 83.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "12185b17-7f65-568e-b8b3-18414aa2ce4e")
-	)
 	(label "GL_A"
 		(at 256.54 81.28 0)
 		(effects
@@ -5806,16 +5666,6 @@
 			(justify right bottom)
 		)
 		(uuid "20b3c541-364f-517e-8d04-3f037252c660")
-	)
-	(label "UPDI_RXD"
-		(at 373.38 99.06 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "22299286-a4ca-588f-8d66-ee06e7aecd91")
 	)
 	(label "LO_A"
 		(at 223.52 81.28 0)
@@ -5887,26 +5737,6 @@
 		)
 		(uuid "2e90c1aa-51b0-592e-be87-199ca0afd361")
 	)
-	(label "GH_A"
-		(at 373.38 68.58 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "300d4945-4bc7-5ebc-8782-110cc3ed48e5")
-	)
-	(label "HIN_A"
-		(at 332.74 76.2 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "377aa221-b7d7-579f-88a4-ecd753e007a4")
-	)
 	(label "VS_B"
 		(at 134.62 205.74 180)
 		(effects
@@ -5947,16 +5777,6 @@
 		)
 		(uuid "5c434c4c-3e67-505e-b427-5a14eea51659")
 	)
-	(label "GL_B"
-		(at 373.38 91.44 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "62cb44bc-d1dd-5234-9183-af50e06bb589")
-	)
 	(label "HIN_A"
 		(at 172.72 60.96 180)
 		(effects
@@ -5966,16 +5786,6 @@
 			(justify right bottom)
 		)
 		(uuid "645f443a-720b-5c1b-b12c-b686c1eb31ab")
-	)
-	(label "GH_B"
-		(at 373.38 83.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6a67a953-7674-5bd3-b563-7e9bec464a64")
 	)
 	(label "UPDI_TXD"
 		(at 58.42 193.04 0)
@@ -6017,16 +5827,6 @@
 		)
 		(uuid "738b85b3-08a6-5752-93a9-3876bf4ea9f3")
 	)
-	(label "VB_B"
-		(at 373.38 60.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "74efa4e2-30e6-5902-a6fa-c76b577d7ef9")
-	)
 	(label "VS_B"
 		(at 373.38 45.72 180)
 		(effects
@@ -6036,16 +5836,6 @@
 			(justify right bottom)
 		)
 		(uuid "7db66115-1535-5b29-8f5c-4480fc87905b")
-	)
-	(label "VB_A"
-		(at 373.38 53.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "829313f3-a51d-5b8d-8d11-9dab5bda3f6e")
 	)
 	(label "UPDI"
 		(at 109.22 91.44 0)
@@ -6076,26 +5866,6 @@
 			(justify left bottom)
 		)
 		(uuid "8a3c3cdb-6955-5cb2-aa61-1001d48d3466")
-	)
-	(label "~{LIN}_B"
-		(at 332.74 99.06 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "95177a28-5a61-5bd0-be60-eb6ad4795b77")
-	)
-	(label "HIN_B"
-		(at 332.74 91.44 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9984d523-ddcd-5431-9c38-70fca5c33ca4")
 	)
 	(label "5V_REG"
 		(at 172.72 248.92 90)
@@ -6317,18 +6087,8 @@
 		)
 		(uuid "f50c9416-f78e-5f3a-b348-f5b94203651b")
 	)
-	(label "GL_A"
-		(at 373.38 76.2 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "fa0cccb8-d739-567a-bec3-d93f54741338")
-	)
 	(label "ISENSE"
-		(at 373.38 106.68 180)
+		(at 373.38 53.34 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6429,85 +6189,6 @@
 			(project "h-bridge"
 				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
 					(reference "#PWR001")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 375.92 91.44 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0154f9da-a497-58fd-958a-e505606baebb")
-		(property "Reference" "TP17"
-			(at 381 92.202 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 381 94.742 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 375.92 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 375.92 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 375.92 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "99744f49-e0d0-5358-8c09-c2166b826015")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP17")
 					(unit 1)
 				)
 			)
@@ -7328,85 +7009,6 @@
 			(project "h-bridge"
 				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
 					(reference "J7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 332.74 68.58 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1c1328bd-b1dc-57af-8666-d83884729df8")
-		(property "Reference" "#PWR031"
-			(at 332.74 72.39 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+5V"
-			(at 326.39 68.072 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 332.74 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 332.74 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 332.74 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7fd9374a-6e06-5a1a-bea2-cac59e9aa5c4")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -8683,85 +8285,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 375.92 60.96 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "409016d6-5d37-5778-899e-5bc9b665901c")
-		(property "Reference" "TP13"
-			(at 381 61.722 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 381 64.262 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 375.92 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 375.92 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 375.92 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "da7135b5-05d5-5e2f-abaa-73e7e50924a8")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 193.04 142.24 0)
 		(unit 1)
@@ -9220,164 +8743,6 @@
 			(project "h-bridge"
 				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
 					(reference "#PWR022")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 335.28 83.82 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "57b998e1-9b09-5bb4-a299-3038e13266a0")
-		(property "Reference" "TP7"
-			(at 340.36 84.582 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 340.36 87.122 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 335.28 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 335.28 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 335.28 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5545c7db-ead3-5c73-9192-c3c997a91805")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 375.92 53.34 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5b8f947a-c929-5cbe-a279-ef4f2be2c8cd")
-		(property "Reference" "TP12"
-			(at 381 54.102 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 381 56.642 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 375.92 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 375.92 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 375.92 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4840d498-740e-552f-b589-f501285e6330")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP12")
 					(unit 1)
 				)
 			)
@@ -10332,85 +9697,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 335.28 99.06 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6fa35e5a-5298-5ef6-9744-796dbacc14fd")
-		(property "Reference" "TP9"
-			(at 340.36 99.822 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 340.36 102.362 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 335.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 335.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 335.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5fe98681-8858-57d9-8dc4-af97ea4cd5ec")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 119.38 110.49 0)
 		(unit 1)
@@ -10573,85 +9859,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 375.92 76.2 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "76752f3b-b8b8-5089-a06c-057c311da815")
-		(property "Reference" "TP15"
-			(at 381 76.962 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 381 79.502 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 375.92 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 375.92 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 375.92 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "da3fb36a-2495-59a5-97f3-9f08a894f941")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "MCU_Microchip_ATtiny:ATtiny1604-SS")
 		(at 91.44 101.6 0)
 		(unit 1)
@@ -10770,7 +9977,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 375.92 106.68 270)
+		(at 375.92 53.34 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10779,8 +9986,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7b5c1e42-5297-5549-9274-70d31adf8406")
-		(property "Reference" "TP19"
-			(at 381 107.442 90)
+		(property "Reference" "TP6"
+			(at 381 54.102 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10791,7 +9998,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 381 109.982 90)
+			(at 381 56.642 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10803,7 +10010,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 375.92 106.68 0)
+			(at 375.92 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10814,7 +10021,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 375.92 106.68 0)
+			(at 375.92 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10825,7 +10032,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 375.92 106.68 0)
+			(at 375.92 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10841,7 +10048,7 @@
 		(instances
 			(project "h-bridge"
 				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP19")
+					(reference "TP6")
 					(unit 1)
 				)
 			)
@@ -10937,7 +10144,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7cd06e16-76a6-5b23-8207-004c55078cc3")
-		(property "Reference" "TP10"
+		(property "Reference" "TP4"
 			(at 381 38.862 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10999,7 +10206,7 @@
 		(instances
 			(project "h-bridge"
 				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP10")
+					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -11810,85 +11017,6 @@
 	)
 	(symbol
 		(lib_id "power:+12V")
-		(at 332.74 60.96 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "93460820-298f-57a5-91e4-c099ad304b0c")
-		(property "Reference" "#PWR030"
-			(at 332.74 64.77 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+12V"
-			(at 326.39 60.452 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 332.74 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 332.74 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 332.74 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "be6dbe85-3ad3-5c48-993a-ab119e5e502f")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "#PWR030")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+12V")
 		(at 86.36 248.92 0)
 		(unit 1)
 		(body_style 1)
@@ -12521,85 +11649,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 375.92 83.82 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a5f63bc6-ce8c-56ec-9c08-c1365974c83f")
-		(property "Reference" "TP16"
-			(at 381 84.582 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 381 87.122 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 375.92 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 375.92 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 375.92 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "78feacc0-0b94-57c1-890a-b9b03a7175a7")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 242.57 81.28 90)
 		(unit 1)
@@ -12910,85 +11959,6 @@
 			(project "h-bridge"
 				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
 					(reference "#PWR040")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 335.28 60.96 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ae3907bb-183e-5226-94cd-91856900f3af")
-		(property "Reference" "TP4"
-			(at 340.36 61.722 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 340.36 64.262 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 335.28 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 335.28 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 335.28 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1f226c2e-fffa-596f-8d93-16ed01f97f01")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -13310,164 +12280,6 @@
 			(project "h-bridge"
 				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
 					(reference "#PWR009")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 375.92 99.06 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bbda59dd-5a44-569d-b6e1-b39563bedd80")
-		(property "Reference" "TP18"
-			(at 381 99.822 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 381 102.362 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 375.92 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 375.92 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 375.92 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7f54a11f-03c6-588c-9922-de721258f87c")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP18")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 335.28 76.2 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bf45bead-d4c9-5423-898f-d99e4606903a")
-		(property "Reference" "TP6"
-			(at 340.36 76.962 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 340.36 79.502 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 335.28 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 335.28 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 335.28 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a7e38c46-5658-51fc-af3c-4c1c3f6545a6")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP6")
 					(unit 1)
 				)
 			)
@@ -14684,85 +13496,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 335.28 68.58 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dbce2d53-3cb1-58d0-9400-f62b282ae628")
-		(property "Reference" "TP5"
-			(at 340.36 69.342 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 340.36 71.882 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 335.28 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 335.28 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 335.28 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7eaa9e49-4e80-5a8f-aaa8-19af2b51d363")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C_Polarized")
 		(at 86.36 255.27 0)
 		(unit 1)
@@ -14917,85 +13650,6 @@
 			(project "h-bridge"
 				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
 					(reference "R8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 335.28 91.44 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e2b86706-7521-5da4-ac0d-251e690a33fb")
-		(property "Reference" "TP8"
-			(at 340.36 92.202 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 340.36 94.742 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 335.28 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 335.28 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 335.28 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "693fab62-f93a-53f8-be30-0cf987fd17f5")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP8")
 					(unit 1)
 				)
 			)
@@ -15312,85 +13966,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 375.92 68.58 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "eb8e06b6-2692-5e5a-9f88-62e0958b8371")
-		(property "Reference" "TP14"
-			(at 381 69.342 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 381 71.882 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm"
-			(at 375.92 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 375.92 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 375.92 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d3c1423f-f424-5cea-8c49-895691157aed")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+12V")
 		(at 228.6 20.32 0)
 		(unit 1)
@@ -15650,7 +14225,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f315f886-0b64-565f-8d72-a869a4ca1df3")
-		(property "Reference" "TP11"
+		(property "Reference" "TP5"
 			(at 381 46.482 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15712,7 +14287,7 @@
 		(instances
 			(project "h-bridge"
 				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "TP11")
+					(reference "TP5")
 					(unit 1)
 				)
 			)
