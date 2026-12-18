@@ -21,3 +21,4 @@ _autosave-*
 
 # KiCad の出力 (make erc / make pdf などで作る)
 hardware/out/
+__pycache__/

@@ -3782,7 +3782,7 @@
 	)
 	(text "Power"
 		(exclude_from_sim no)
-		(at 76.2 233.68 0)
+		(at 45.72 233.68 0)
 		(effects
 			(font
 				(size 2 2)
@@ -4999,7 +4999,7 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 251.46) (xy 86.36 248.92)
+			(xy 55.88 251.46) (xy 55.88 248.92)
 		)
 		(stroke
 			(width 0)
@@ -5259,7 +5259,7 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 259.08) (xy 86.36 261.62)
+			(xy 55.88 259.08) (xy 55.88 261.62)
 		)
 		(stroke
 			(width 0)
@@ -5607,6 +5607,26 @@
 		)
 		(uuid "feb51d5d-fc21-50b4-ab13-5ce2c0060691")
 	)
+	(label "ISENSE"
+		(at 71.12 261.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "19b19147-4a81-4824-8952-43ac47d2d3d3")
+	)
+	(label "ISENSE"
+		(at 101.6 261.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ce57f3cb-1c7a-4d7a-a086-6a1043ba843d")
+	)
 	(label "EXT_PA7"
 		(at 116.84 124.46 0)
 		(effects
@@ -5637,7 +5657,7 @@
 		)
 		(uuid "0b59100c-2da3-5711-9c5e-739a2d945aaf")
 	)
-	(label "VS_A"
+	(label "VS_B"
 		(at 134.62 203.2 180)
 		(effects
 			(font
@@ -5737,7 +5757,7 @@
 		)
 		(uuid "2e90c1aa-51b0-592e-be87-199ca0afd361")
 	)
-	(label "VS_B"
+	(label "VS_A"
 		(at 134.62 205.74 180)
 		(effects
 			(font
@@ -6116,6 +6136,461 @@
 			(justify left bottom)
 		)
 		(uuid "fc35ab5f-0ba7-5d0f-8a1d-3fda38b20fe3")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 71.12 255.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9e138639-31b9-487d-afd5-6af13793621a")
+		(property "Reference" "C14"
+			(at 73.66 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.1u"
+			(at 73.66 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 71.12 255.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 255.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 71.12 255.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "83f232ab-2be8-42bc-a1b0-4e7a8b4ab793")
+		)
+		(pin "2"
+			(uuid "39f9246a-946b-4c3b-b02e-14c709fb8e6c")
+		)
+		(instances
+			(project "h-bridge"
+				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
+					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 71.12 251.46) (xy 71.12 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1d535d4-1ad1-498f-a309-efd2cb3290a0")
+	)
+	(wire
+		(pts
+			(xy 71.12 259.08) (xy 71.12 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bf3a62c9-d801-45b4-8c34-b29e19de8164")
+	)
+	(symbol
+		(lib_id "power:+12V")
+		(at 71.12 248.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3f83a966-d954-4c68-8b7d-d90827bf2022")
+		(property "Reference" "#PWR051"
+			(at 71.12 252.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+12V"
+			(at 71.12 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 71.12 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 71.12 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2693fb3b-0bc9-42e0-8531-12f7496f07f2")
+		)
+		(instances
+			(project "h-bridge"
+				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
+					(reference "#PWR051")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 86.36 255.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "94ab3512-2a7f-4680-b6ae-7fd4f3e64392")
+		(property "Reference" "C13"
+			(at 88.9 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100u 25V"
+			(at 88.9 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
+			(at 86.36 255.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 255.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 86.36 255.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c0d19fd9-c5cb-4093-818a-7d15194cc90e")
+		)
+		(pin "2"
+			(uuid "661eac0c-f715-4dd5-9be7-34423421b3cd")
+		)
+		(instances
+			(project "h-bridge"
+				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
+					(reference "C13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 86.36 251.46) (xy 86.36 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad457d04-1cbf-4229-a564-299b72c1e38a")
+	)
+	(wire
+		(pts
+			(xy 86.36 259.08) (xy 86.36 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "418e01e6-8c4f-45a3-b544-295c8f52a45f")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 86.36 261.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9392b26d-38f7-40c4-b7e1-a8b78ee4ac8b")
+		(property "Reference" "#PWR052"
+			(at 86.36 265.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 86.36 265.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 86.36 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 86.36 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1612da68-5d6c-4872-bd42-15d696242a8a")
+		)
+		(instances
+			(project "h-bridge"
+				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
+					(reference "#PWR052")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+12V")
+		(at 86.36 248.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9a51101b-bb6e-489d-b559-34d586434286")
+		(property "Reference" "#PWR053"
+			(at 86.36 252.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+12V"
+			(at 86.36 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 86.36 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 86.36 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f6475d44-aa75-4073-b739-cf7581d766a1")
+		)
+		(instances
+			(project "h-bridge"
+				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
+					(reference "#PWR053")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "A (Q1, Q2)"
+		(exclude_from_sim no)
+		(at 52.07 241.3 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "436f3bc0-d8cd-4475-a7d5-43e821976f1a")
+	)
+	(text "B (Q3, Q4)"
+		(exclude_from_sim no)
+		(at 82.55 241.3 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "7d78744a-7394-4176-bad9-84e9a39dc1de")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -7124,7 +7599,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
 			(at 254 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -7203,7 +7678,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
 			(at 242.57 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7614,7 +8089,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
 			(at 254 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -7664,7 +8139,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 86.36 261.62 0)
+		(at 55.88 261.62 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7674,7 +8149,7 @@
 		(dnp no)
 		(uuid "3089b3c8-d6c7-53a3-a46b-03cd7cd3a36b")
 		(property "Reference" "#PWR015"
-			(at 86.36 265.43 0)
+			(at 55.88 265.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7685,7 +8160,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 86.36 265.43 0)
+			(at 55.88 265.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7695,7 +8170,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 86.36 261.62 0)
+			(at 55.88 261.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7706,7 +8181,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 86.36 261.62 0)
+			(at 55.88 261.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7717,7 +8192,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 86.36 261.62 0)
+			(at 55.88 261.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9620,83 +10095,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 101.6 261.62 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6f84bb5e-0dd2-5692-b98d-c87e1dbecae4")
-		(property "Reference" "#PWR017"
-			(at 101.6 265.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 101.6 265.43 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.6 261.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 261.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 101.6 261.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0df2d3d7-3055-5abd-b86c-38f6d83025e5")
-		)
-		(instances
-			(project "h-bridge"
-				(path "/8d86a97f-1def-5bcc-94a2-fad0e30240dc"
-					(reference "#PWR017")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 119.38 110.49 0)
 		(unit 1)
@@ -9810,7 +10208,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
 			(at 254 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -11017,7 +11415,7 @@
 	)
 	(symbol
 		(lib_id "power:+12V")
-		(at 86.36 248.92 0)
+		(at 55.88 248.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11027,7 +11425,7 @@
 		(dnp no)
 		(uuid "9791c53a-d702-5e02-82c2-e71500d3893c")
 		(property "Reference" "#PWR014"
-			(at 86.36 252.73 0)
+			(at 55.88 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11038,7 +11436,7 @@
 			)
 		)
 		(property "Value" "+12V"
-			(at 86.36 245.11 0)
+			(at 55.88 245.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11048,7 +11446,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 86.36 248.92 0)
+			(at 55.88 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11059,7 +11457,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 86.36 248.92 0)
+			(at 55.88 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11070,7 +11468,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 86.36 248.92 0)
+			(at 55.88 248.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11679,7 +12077,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
 			(at 242.57 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -11839,7 +12237,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
 			(at 242.57 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -11997,7 +12395,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
 			(at 254 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -13497,7 +13895,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 86.36 255.27 0)
+		(at 55.88 255.27 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13507,7 +13905,7 @@
 		(dnp no)
 		(uuid "dce33ced-75ca-57af-83b6-4abccd49ac6a")
 		(property "Reference" "C7"
-			(at 88.9 254 0)
+			(at 58.42 254 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13518,7 +13916,7 @@
 			)
 		)
 		(property "Value" "100u 25V"
-			(at 88.9 256.54 0)
+			(at 58.42 256.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13529,7 +13927,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
-			(at 86.36 255.27 0)
+			(at 55.88 255.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13540,7 +13938,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 86.36 255.27 0)
+			(at 55.88 255.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13551,7 +13949,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 86.36 255.27 0)
+			(at 55.88 255.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13607,7 +14005,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
 			(at 242.57 172.72 0)
 			(hide yes)
 			(show_name no)
