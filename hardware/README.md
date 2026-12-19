@@ -10,7 +10,7 @@ KiCad で作る回路図と基板です。KiCad の環境 (ホストの KiCad �
 | `h-bridge/h-bridge.pretty/` | このプロジェクト専用のフットプリント (KiCad の標準のライブラリにないもの)。`h-bridge/fp-lib-table` で、ライブラリの名前 `h-bridge` として読み込む |
 | `Makefile` | コンテナの `kicad-cli` で、チェックや出力を行う |
 | `netlist_summary.py` | ネットリストを、ネットごとの1行の一覧にする (`make netlist` から使う) |
-| `tools/` | 基板と回路図を Python で扱う小さな道具 (コンテナの中で動かす)。`inspect_pcb.py`: 基板の部品の一覧、`board_images.py`: この README の画像に番号の印を付ける (`make images` から使う。ホストで動かす)、`sch_blocks.py`: 回路図のファイルを項目ごとに分けて直す。`place_draft.py`、`draft.sh`: 最初の配置の下書きを作ったときの記録。`rebuild_board.sh`: 下の 3 つを順に動かして、配線を `out/rebuild/` に作り直す (起点は、配置を GUI で直した時点の基板 `out/h-bridge.kicad_pcb.before-auto`)。`route_power_trial.py`、`dsn_prefer_top.py`、`tidy_silk.py`: 配置を直し、Power の線を引いて裏を GND のベタにし、自動配線に裏をなるべく使わせず、シルクを整えたときの記録 (下の「配線」を参照)。どれも、もう一度動かすと GUI で直したところが消えるので、動かさない |
+| `tools/` | 基板と回路図を Python で扱う小さな道具 (コンテナの中で動かす)。`inspect_pcb.py`: 基板の部品の一覧、`board_images.py`: この README の画像に番号の印を付ける (`make images` から使う。ホストで動かす)、`sch_blocks.py`: 回路図のファイルを項目ごとに分けて直す。`place_draft.py`、`draft.sh`: 最初の配置の下書きを作ったときの記録。`rebuild_board.sh`: 下のスクリプトを順に動かして、配線を `out/rebuild/` に作り直す (起点は、配置を GUI で直した時点の基板 `out/h-bridge.kicad_pcb.before-auto`)。`add_mounting_holes.py`: 取り付け穴を足し、ぶつかる部品をずらす。`route_rest.sh`: まだつながっていない線を Freerouting で引く。`route_power_trial.py`、`dsn_prefer_top.py`、`tidy_silk.py`: 配置を直し、Power の線を引いて裏を GND のベタにし、自動配線に裏をなるべく使わせず、シルクを整えたときの記録 (下の「配線」を参照)。どれも、もう一度動かすと GUI で直したところが消えるので、動かさない |
 | `images/` | この README の画像 (`make images` で作る) |
 | `out/` | 出力 (`make` で作る)。git には入れない |
 
@@ -21,6 +21,7 @@ KiCad で作る回路図と基板です。KiCad の環境 (ホストの KiCad �
 | GUI | ホスト | KiCad 10.0.8 (Flatpak) |
 | CLI | コンテナ | `kicad-cli` (Docker イメージ `kicad/kicad:10.0.8`) |
 | 自動配線 | コンテナ | Freerouting v2.6.0 (Docker イメージ `eclipse-temurin:25-jre` の Java で動かす) |
+| ガーバーの確認 | コンテナ | gerbv (Docker イメージ `debian:stable-slim` に、`make gerber-check` のたびに入れる) |
 
 ```sh
 # ホストに KiCad (GUI) を入れる
@@ -58,9 +59,9 @@ flatpak run org.kicad.KiCad hardware/h-bridge/h-bridge.kicad_pro
 | 3 | フットプリントの確認と割り当て | データシートの外形図とくらべた (下の「h-bridge の回路図について」) |
 | 4 | 基板に部品を置く | 下書きを `tools/place_draft.py` で入れ、GUI で直した |
 | 5 | 配線する | Power の線をスクリプトで引き、残りを Freerouting (下の「h-bridge の基板 (アートワーク)」) |
-| 6 | 基板のチェック (DRC) | CLI: `kicad-cli pcb drc` (`--schematic-parity` で回路図との食い違いも見る) |
-| 7 | ガーバー、ドリル、部品表を出す | CLI: `kicad-cli pcb export gerbers`、`export drill`、`sch export bom` (これから) |
-| 8 | ガーバーを見て確かめる | GUI (ガーバービューア) (これから) |
+| 6 | 基板のチェック (DRC) | CLI: `make drc` (`--schematic-parity` で回路図との食い違いも見る) |
+| 7 | ガーバー、ドリルを出す | CLI: `make gerber` |
+| 8 | ガーバーを見て確かめる | CLI: `make gerber-check` (gerbv で絵にする)。最後に、注文の画面のプレビューで、工場が表と裏を正しく読んだかを見る |
 
 ## make のコマンド
 
@@ -72,6 +73,9 @@ flatpak run org.kicad.KiCad hardware/h-bridge/h-bridge.kicad_pro
 | `make erc` | 回路図のチェック (ERC)。違反があると、エラーで止まる | `out/h-bridge-erc.rpt` |
 | `make netlist` | ネットリストを出し、ネットごとの一覧にする | `out/h-bridge.net`、`out/h-bridge-nets.txt` |
 | `make pdf` | 回路図を PDF にする | `out/h-bridge-sch.pdf` |
+| `make drc` | 基板のチェック (DRC と、回路図との食い違い)。ベタを塗り直してから調べる | `out/h-bridge-drc.rpt` |
+| `make gerber` | DRC のあと、ガーバー (7 層) とドリル (PTH、NPTH) を出し、zip にまとめる | `out/gerber/`、`out/h-bridge-gerber.zip` |
+| `make gerber-check` | ガーバーを、KiCad とは別の道具 (gerbv) で絵にする | `out/gerbv/top.png`、`out/gerbv/bottom.png` |
 | `make images` | 資料の画像に番号の印を付けて作る (`tools/board_images.py`。ホストの ImageMagick と Pillow を使う) | `images/*.png` |
 | `make clean` | `out/` を消す | |
 
@@ -115,7 +119,7 @@ PDF は、ふつうの PDF ビューアで開けます (`xdg-open out/h-bridge-s
 | 5 | 電流の検出 (R17、R18、C12、J7) |
 | 6 | 12V の入り口 (J1)、モーター (J2) |
 | 7 | 電源 (バスのコンデンサ、U4、JP1) |
-| 8 | テストポイント |
+| 8 | テストポイント、取り付け穴 (H1〜H4) |
 
 まとまりどうしは、ネットラベルでつないでいるので、画像には線がありません。つながりは次のとおりです。
 
@@ -172,6 +176,7 @@ B も同じ形です (U3、Q3、Q4、R7〜R12、C2、C5、C6、D2)。
 | SW1 | NKK SS-22SDP2 (専用のフットプリント `h-bridge:SW_NKK_SS-22SDP2`) | 2.54mm の格子に 2 x 3 |
 | J1、J2 | 端子台 | 5.08mm |
 | テストポイント | 直径 2.5mm のループ | |
+| 取り付け穴 (H1〜H4) | M3 (穴 3.2mm、めっきなし) | 横 90mm、縦 70mm |
 
 - **2SK4017**: 東芝のデータシートの外形図 (2-7J2B、PW-Mold2) とくらべて確かめました。ピンは 1 ゲート、2 ドレイン、3 ソースで、記号とフットプリントの番号に合っています。放熱板 (タブ) はドレインなので、となりの部品に触れないよう間を空けます。生産終了の予定 (代わりは TK8S06K3L) なので、買い足すときは在庫を確かめます。
 - **SW1**: KiCad の標準のライブラリにないので、NKK のカタログの図から作りました。ピンの番号はカタログと同じ (1-2-3 と 4-5-6 の 2 列、2 と 5 が共通) で、回路図の記号 (`SW_DPDT_x2`) と合います。
@@ -284,6 +289,7 @@ TP1〜TP6 は、プローブのフックを掛けるループです (画像の�
 - 12V は J1 から入り、+12V の線は基板の上の端に沿って、左右のハーフブリッジへ分かれます (表 2、3)。
 - J2 (表 4) は、ワイヤの口が基板の端を向く向きで、1 番が VS_B、2 番が VS_A です (左右のハーフブリッジの並びに合わせた)。モーターの 2 本の線は、ブレッドボードのときと差す向きが逆になります。
 - R17 (表 5) は A と B のあいだに置き、両方のロー側のソースから、MOSFET の下をくぐる線でつなぎます。
+- 取り付け穴 (表 11) は、四隅から 5mm 内側に、横 90mm、縦 70mm の間隔で開けています。タミヤのユニバーサルプレート (直径 3mm の穴、5mm 間隔) の穴に合い、M3 のネジとスペーサーで留められます。穴のまわり (半径 3.5mm、ネジの頭が当たる範囲) には、線もベタも通しません。
 - GND のテストポイント (表 6) は、A、B、マイコンのそばに 1 個ずつ置いています。プローブの GND のリードを短くするためです。
 
 ![基板の表](images/board-front.png)
@@ -300,6 +306,7 @@ TP1〜TP6 は、プローブのフックを掛けるループです (画像の�
 | 8 | SW1、J3 (USB シリアル) |
 | 9 | J5 (拡張)、J7 (ISENSE_F) |
 | 10 | JP1、U4 (5V) |
+| 11 | H1〜H4 (取り付け穴) |
 
 ### ゲートまわり
 

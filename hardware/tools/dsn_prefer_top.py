@@ -25,8 +25,10 @@ SETTINGS = '''    (autoroute_settings
       )
     )
 '''
+import re
 s = open(sys.argv[1]).read()
-key = '    (via "Via[0-1]_800:400_um")\n    (rule'
-assert s.count(key) == 1
-s = s.replace(key, SETTINGS + key)
+# structure の中の (via ...) と (rule の並びの前に入れる (すでに引いた線があると、via の種類が増える)
+m = list(re.finditer(r'^    \(via "Via[^\n]*\)\n    \(rule', s, re.M))
+assert len(m) == 1
+s = s[:m[0].start()] + SETTINGS + s[m[0].start():]
 open(sys.argv[2], "w").write(s)

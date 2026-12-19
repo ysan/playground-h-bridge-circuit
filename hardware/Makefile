@@ -5,6 +5,9 @@
 #   make netlist  ネットリスト (どのピンがどのネットにつながっているか) を出す。
 #                 out/<名前>.net と、ネットごとの一覧 out/<名前>-nets.txt
 #   make upgrade  回路図のファイルを、KiCad の最新の形式に上げる
+#   make drc      基板のチェック (DRC と、回路図との食い違い)。結果は out/<名前>-drc.rpt
+#   make gerber   基板の工場に送るファイル (ガーバー、ドリル) を out/gerber/ に出し、zip にまとめる
+#   make gerber-check  ガーバーを、KiCad とは別の道具 (gerbv) で絵にする。out/gerbv/ に表と裏の PNG
 #   make images   資料の画像 (番号の印つき) を images/ に作る。ホストの magick と Pillow を使う
 #   make clean    out/ を消す
 #
@@ -24,7 +27,7 @@ OUT := out
 # コンテナの中のユーザーは uid 1000 なので、ホストの uid が 1000 なら、出力のファイルの持ち主もそろう。
 KICAD_CLI := docker run --rm -v "$(CURDIR)":/work:Z -w /work $(KICAD_IMAGE) kicad-cli
 
-.PHONY: erc pdf netlist upgrade images clean
+.PHONY: erc pdf netlist upgrade drc gerber gerber-check images clean
 
 $(OUT):
 	mkdir -p $(OUT)
@@ -40,6 +43,37 @@ netlist: | $(OUT)
 	$(KICAD_CLI) sch export netlist --format kicadsexpr -o $(OUT)/$(PROJECT).net $(SCH)
 	python3 netlist_summary.py $(OUT)/$(PROJECT).net > $(OUT)/$(PROJECT)-nets.txt
 	@echo "Saved net summary to $(OUT)/$(PROJECT)-nets.txt"
+
+# DRC。ベタを塗り直してから調べる (基板のファイルは書き換えない)
+drc: | $(OUT)
+	$(KICAD_CLI) pcb drc --schematic-parity --severity-all --exit-code-violations --refill-zones \
+	  -o $(OUT)/$(PROJECT)-drc.rpt $(PCB)
+
+# ガーバー (2 層: 銅、レジスト、シルク、外形) とドリル (Excellon、mm、PTH と NPTH を分ける)。
+# DRC が通ってから出す
+GERBER_LAYERS := F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts
+gerber: drc
+	rm -rf $(OUT)/gerber && mkdir -p $(OUT)/gerber
+	$(KICAD_CLI) pcb export gerbers --layers $(GERBER_LAYERS) --subtract-soldermask --check-zones \
+	  -o $(OUT)/gerber/ $(PCB)
+	$(KICAD_CLI) pcb export drill --format excellon --excellon-units mm --excellon-separate-th \
+	  --generate-map --map-format pdf -o $(OUT)/gerber/ $(PCB)
+	cd $(OUT)/gerber && rm -f ../$(PROJECT)-gerber.zip && zip -q ../$(PROJECT)-gerber.zip *.g* *.drl
+	@echo "Saved $(OUT)/$(PROJECT)-gerber.zip"
+
+# ガーバーを、KiCad とは別の道具 (gerbv) で絵にして確かめる。gerbv は Debian のコンテナに、そのつど入れる
+GERBV_IMAGE ?= debian:stable-slim
+gerber-check:
+	rm -rf $(OUT)/gerbv && mkdir -p $(OUT)/gerbv
+	docker run --rm -v "$(CURDIR)/$(OUT)/gerber":/g:ro,Z -v "$(CURDIR)/$(OUT)/gerbv":/o:Z -w /g $(GERBV_IMAGE) sh -c '\
+	  apt-get update -qq >/dev/null && apt-get install -y -qq gerbv >/dev/null 2>&1 && \
+	  gerbv -x png -D 300 -B 0 -b "#001023" -o /o/top.png \
+	    *-Edge_Cuts.gm1 *-PTH.drl *-NPTH.drl *-F_Silkscreen.gto *-F_Mask.gts *-F_Cu.gtl \
+	    -f "#ffffff" -f "#000000" -f "#000000" -f "#f2eda1" -f "#30303080" -f "#c83434" && \
+	  gerbv -x png -D 300 -B 0 -b "#001023" -o /o/bottom.png \
+	    *-Edge_Cuts.gm1 *-PTH.drl *-NPTH.drl *-B_Silkscreen.gbo *-B_Mask.gbs *-B_Cu.gbl \
+	    -f "#ffffff" -f "#000000" -f "#000000" -f "#f2eda1" -f "#30303080" -f "#4d7fc4"'
+	@echo "Saved $(OUT)/gerbv/top.png, $(OUT)/gerbv/bottom.png (bottom is seen from the top side)"
 
 upgrade:
 	$(KICAD_CLI) sch upgrade $(SCH)
