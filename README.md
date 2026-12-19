@@ -64,53 +64,6 @@ tools/      資料の図の生成と、オシロの画面の取り込みのス�
 
 セットアップの詳細は [docs/00-setup.md](docs/00-setup.md) を参照してください。
 
-### 回路図と基板 (KiCad)
-
-`hardware/` に、KiCad で回路図と基板を作ります。今は 03 の Hブリッジ (ハーフブリッジ2組と ATtiny1604) の回路図の下書きがあり、後からエンコーダや電流のセンサーを足していきます。
-
-| | どこで | 使うもの |
-|---|---|---|
-| GUI | ホスト | KiCad 10.0.8 (Flatpak) |
-| CLI | コンテナ | `kicad-cli` (Docker イメージ `kicad/kicad:10.0.8`) |
-
-```sh
-# ホストに KiCad (GUI) を入れる
-flatpak install flathub org.kicad.KiCad
-
-# kicad-cli のコンテナのイメージを取ってくる (数 GB)
-docker pull kicad/kicad:10.0.8
-```
-
-KiCad (GUI) で、このリポジトリのプロジェクトを開くには、次のようにします。アプリのメニューから起動して、「ファイル」→「プロジェクトを開く」で `.kicad_pro` を選んでも同じです。
-
-```sh
-flatpak run org.kicad.KiCad hardware/h-bridge/h-bridge.kicad_pro
-```
-
-- `flatpak update` をすると、KiCad も新しい版に上がります。版をそろえておくために、`flatpak mask org.kicad.KiCad` で固定しておきます (外すときは `flatpak mask --remove org.kicad.KiCad`)。
-- Flatpak の KiCad は、部品の 3D モデル (`org.kicad.KiCad.Library.Packages3D`、約 3.4GB) も一緒に入ります。基板の 3D 表示を使わないなら、`flatpak uninstall org.kicad.KiCad.Library.Packages3D` で消せます。回路図と基板の作業には要りません。
-
-- ホストとコンテナの KiCad は、**同じ版にそろえます**。KiCad のファイルの形式は版で変わり、新しい版で保存したファイルは、古い版では開けません。コンテナのタグは、`10.0` のような短い形ではなく、`10.0.8` と版まで書きます (短い形だと、後で中身が別の版に変わることがあるため)。
-- GUI をコンテナで動かすと、画面の受け渡しが面倒で、操作も重くなるので、GUI はホストで使います。出力はコンテナで行い、誰がいつ出しても、同じ版の KiCad で同じ結果になるようにします。
-
-作業の流れと、それぞれを GUI と CLI のどちらで行うかは、次のとおりです。
-
-| 順番 | 作業 | GUI / CLI |
-|---|---|---|
-| 1 | 回路図 (`.kicad_sch`) を作る | ― (テキストのファイルを直接書く) |
-| 2 | 回路図のチェック (ERC) | CLI: `kicad-cli sch erc` |
-| 3 | 回路図を PDF にして、見た目を確かめる | CLI: `kicad-cli sch export pdf` |
-| 4 | 回路図の見た目を整える | GUI (回路図エディタ) |
-| 5 | 部品の形 (フットプリント) の確認と割り当て | GUI (回路図エディタ) |
-| 6 | 基板に部品を置き、配線する | GUI (基板エディタ) |
-| 7 | 基板のチェック (DRC) | CLI: `kicad-cli pcb drc` |
-| 8 | ガーバー、ドリル、部品表を出す | CLI: `kicad-cli pcb export gerbers`、`export drill`、`sch export bom` |
-| 9 | ガーバーを見て確かめる | GUI (ガーバービューア) |
-
-回路図のファイルは、テキストで直接書くので、つながりは正しくても、見やすい配置になるとは限りません。配線の線より、同じ名前どうしがつながる「ネットラベル」を多く使い、4 で見た目を整えます。基板の配置と配線 (6) は、GUI で行います。
-
-CLI の作業は、`hardware/` で `make` を使います (`make erc`、`make netlist`、`make pdf` など)。`make` の中で、コンテナの `kicad-cli` を動かします。コマンドの一覧と、回路図を作って確かめる流れは、[hardware/README.md](hardware/README.md) にあります。
-
 ## クイックスタート
 
 ```sh
@@ -141,6 +94,10 @@ docker exec avr-builder-dev make -C firmware/00-blink flash PORT=/host-dev/ttyUS
 ホストの `/dev` を `/host-dev` として見せているので、起動後にUSBアダプタを抜き差ししても使えます。
 `:Z` はSELinux用の指定で、SELinuxのない環境では無視されます。
 詳細は [docs/00-setup.md](docs/00-setup.md) を参照してください。
+
+## 回路図と基板 (KiCad)
+
+`hardware/` に、KiCad で 03 の Hブリッジ (ハーフブリッジ2組と ATtiny1604) の回路図と基板を作っています。GUI はホストの KiCad 10.0.8 (Flatpak)、チェックや出力はコンテナの `kicad-cli` で行います。KiCad の作業 (回路図、基板の配置と配線 (アートワーク) など) は、全般を Claude Code に頼んで進めました。環境の作り方、作業の流れ、`make` のコマンドは、[hardware/README.md](hardware/README.md) にまとめています。
 
 ## 注意
 
