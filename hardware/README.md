@@ -60,7 +60,7 @@ flatpak run org.kicad.KiCad hardware/h-bridge/h-bridge.kicad_pro
 | 4 | 基板に部品を置く | 下書きを `tools/place_draft.py` で入れ、GUI で直した |
 | 5 | 配線する | Power の線をスクリプトで引き、残りを Freerouting (下の「h-bridge の基板 (アートワーク)」) |
 | 6 | 基板のチェック (DRC) | CLI: `make drc` (`--schematic-parity` で回路図との食い違いも見る) |
-| 7 | ガーバー、ドリルを出す | CLI: `make gerber` |
+| 7 | ガーバー、ドリル、部品表を出す | CLI: `make gerber`、`make bom` |
 | 8 | ガーバーを見て確かめる | CLI: `make gerber-check` (gerbv で絵にする)。最後に、注文の画面のプレビューで、工場が表と裏を正しく読んだかを見る |
 
 ## make のコマンド
@@ -76,6 +76,7 @@ flatpak run org.kicad.KiCad hardware/h-bridge/h-bridge.kicad_pro
 | `make drc` | 基板のチェック (DRC と、回路図との食い違い)。ベタを塗り直してから調べる | `out/h-bridge-drc.rpt` |
 | `make gerber` | DRC のあと、ガーバー (7 層) とドリル (PTH、NPTH) を出し、zip にまとめる | `out/gerber/`、`out/h-bridge-gerber.zip` |
 | `make gerber-check` | ガーバーを、KiCad とは別の道具 (gerbv) で絵にする | `out/gerbv/top.png`、`out/gerbv/bottom.png` |
+| `make bom` | 部品表。値とフットプリントが同じ部品を 1 行にまとめる | `out/h-bridge-bom.csv` |
 | `make images` | 資料の画像に番号の印を付けて作る (`tools/board_images.py`。ホストの ImageMagick と Pillow を使う) | `images/*.png` |
 | `make clean` | `out/` を消す | |
 
