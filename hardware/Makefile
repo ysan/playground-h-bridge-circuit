@@ -8,7 +8,7 @@
 #   make drc      基板のチェック (DRC と、回路図との食い違い)。結果は out/<名前>-drc.rpt
 #   make gerber   基板の工場に送るファイル (ガーバー、ドリル) を out/gerber/ に出し、zip にまとめる
 #   make gerber-check  ガーバーを、KiCad とは別の道具 (gerbv) で絵にする。out/gerbv/ に表と裏の PNG
-#   make bom      部品表 (値とフットプリントが同じ部品をまとめる) を out/<名前>-bom.csv に出す
+#   make bom      部品表 (値とフットプリントが同じ部品をまとめる) を <名前>-bom.csv に出す (git に入れる)
 #   make images   資料の画像 (番号の印つき) を images/ に作る。ホストの magick と Pillow を使う
 #   make clean    out/ を消す
 #
@@ -77,10 +77,11 @@ gerber-check:
 	@echo "Saved $(OUT)/gerbv/top.png, $(OUT)/gerbv/bottom.png (bottom is seen from the top side)"
 
 # 部品表。値とフットプリントが同じ部品を 1 行にまとめる (取り付け穴など、部品表に入れないものは出ない)
-bom: | $(OUT)
+# README からリンクするので、out/ ではなく hardware/ に出して git に入れる
+bom:
 	$(KICAD_CLI) sch export bom --fields 'Reference,Value,Footprint,$${QUANTITY}' \
 	  --labels 'Refs,Value,Footprint,Qty' --group-by 'Value,Footprint' --ref-range-delimiter '' \
-	  -o $(OUT)/$(PROJECT)-bom.csv $(SCH)
+	  -o $(PROJECT)-bom.csv $(SCH)
 
 upgrade:
 	$(KICAD_CLI) sch upgrade $(SCH)

@@ -12,6 +12,7 @@ KiCad で作る回路図と基板です。KiCad の環境 (ホストの KiCad �
 | `netlist_summary.py` | ネットリストを、ネットごとの1行の一覧にする (`make netlist` から使う) |
 | `tools/` | 基板と回路図を Python で扱う小さな道具 (コンテナの中で動かす)。`inspect_pcb.py`: 基板の部品の一覧、`board_images.py`: この README の画像に番号の印を付ける (`make images` から使う。ホストで動かす)、`sch_blocks.py`: 回路図のファイルを項目ごとに分けて直す。`place_draft.py`、`draft.sh`: 最初の配置の下書きを作ったときの記録。`rebuild_board.sh`: 下のスクリプトを順に動かして、配線を `out/rebuild/` に作り直す (起点は、配置を GUI で直した時点の基板 `out/h-bridge.kicad_pcb.before-auto`)。`add_mounting_holes.py`: 取り付け穴を足し、ぶつかる部品をずらす。`route_rest.sh`: まだつながっていない線を Freerouting で引く。`route_power_trial.py`、`dsn_prefer_top.py`、`tidy_silk.py`: 配置を直し、Power の線を引いて裏を GND のベタにし、自動配線に裏をなるべく使わせず、シルクを整えたときの記録 (下の「配線」を参照)。どれも、もう一度動かすと GUI で直したところが消えるので、動かさない |
 | `images/` | この README の画像 (`make images` で作る) |
+| `h-bridge-bom.csv` | 部品表 (`make bom` で作る。下の「部品表」) |
 | `out/` | 出力 (`make` で作る)。git には入れない |
 
 ## KiCad の環境
@@ -76,7 +77,7 @@ flatpak run org.kicad.KiCad hardware/h-bridge/h-bridge.kicad_pro
 | `make drc` | 基板のチェック (DRC と、回路図との食い違い)。ベタを塗り直してから調べる | `out/h-bridge-drc.rpt` |
 | `make gerber` | DRC のあと、ガーバー (7 層) とドリル (PTH、NPTH) を出し、zip にまとめる | `out/gerber/`、`out/h-bridge-gerber.zip` |
 | `make gerber-check` | ガーバーを、KiCad とは別の道具 (gerbv) で絵にする | `out/gerbv/top.png`、`out/gerbv/bottom.png` |
-| `make bom` | 部品表。値とフットプリントが同じ部品を 1 行にまとめる | `out/h-bridge-bom.csv` |
+| `make bom` | 部品表。値とフットプリントが同じ部品を 1 行にまとめる | `h-bridge-bom.csv` (git に入れる) |
 | `make images` | 資料の画像に番号の印を付けて作る (`tools/board_images.py`。ホストの ImageMagick と Pillow を使う) | `images/*.png` |
 | `make clean` | `out/` を消す | |
 
@@ -269,6 +270,21 @@ TP1〜TP6 は、プローブのフックを掛けるループです (画像の�
 - **UPDI の回路 (D5、R16) と、書き込みと通信の切り替え (SW1) を、基板に載せました。**
 - **5V を、12V から U4 で作れるようにしました** (JP1 で USB シリアルの 5V と選ぶ)。
 - **電流の検出 (R17、J7) を足しました。**
+
+## 部品表
+
+部品表は [h-bridge-bom.csv](h-bridge-bom.csv) です (`make bom` で回路図から作る。GitHub では表として表示される)。値とフットプリントが同じ部品を 1 行にまとめています。
+
+部品表に出ないが、要るもの:
+
+| もの | 数 |
+|---|---|
+| JP1 に差すジャンパピン | 1 |
+| M3 のネジとスペーサー (取り付け穴 H1〜H4) | 4 組 |
+
+- U1 (ATtiny1604)、U2、U3 (IRS2003) は表面実装 (SOIC) で、基板のパッドに直接はんだ付けします。
+- 10kΩ と 100kΩ は、立てて付ける分 (R3、R4、R9、R10) と寝かせて付ける分で行が分かれますが、部品は同じ 1/4W の抵抗です。
+- R17 (0.1Ω 2W) を用意するまでは、穴にジャンパ線をはんだ付けして代わりにします (「電流の検出」を参照)。
 
 ## h-bridge の基板 (アートワーク)
 
