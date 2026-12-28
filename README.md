@@ -25,13 +25,12 @@ PWM のデューティを可変にして、モーターの速度を制御して�
 | 00 | 開発環境の確認 (LED点滅、UART、メモリ配置、オシロ) | - | [firmware/00-blink](firmware/00-blink)、[firmware/00-uart](firmware/00-uart) | [docs/00-setup.md](docs/00-setup.md)、[docs/00-uart.md](docs/00-uart.md)、[docs/00-memory-map.md](docs/00-memory-map.md)、[docs/00-oscilloscope.md](docs/00-oscilloscope.md) |
 | 01 | Hブリッジの基礎と、PWM・ADC の練習 (PA3 の LED のフェード、ボリュームの読み取り) | - | [firmware/01-pwm-led](firmware/01-pwm-led)、[firmware/01-pwm-led-intr](firmware/01-pwm-led-intr)、[firmware/01-adc-pot](firmware/01-adc-pot) | [docs/01-h-bridge-basics.md](docs/01-h-bridge-basics.md) |
 | 02 | ハーフブリッジ (IRS2003 + 2SK4017)。モーターを一方向に回す | 段階 3 (モーター) まで確認済み | [firmware/02-half-bridge](firmware/02-half-bridge) (段階 3 まで動作確認) | [docs/02-half-bridge.md](docs/02-half-bridge.md)、[docs/02-half-bridge-firmware.md](docs/02-half-bridge-firmware.md) (ファームウェアの作り)、[docs/02-half-bridge-test.md](docs/02-half-bridge-test.md) (動作確認) |
-| 03 | Hブリッジ (ハーフブリッジ2組) と、モーターの正転・逆転・ブレーキ | モーターを A と B の間につないで、正転・逆転・ブレーキを確認済み。基板 ([hardware](hardware/README.md)) でも正転・逆転を確認済み | [firmware/03-h-bridge](firmware/03-h-bridge) | [docs/03-h-bridge.md](docs/03-h-bridge.md)、[docs/03-h-bridge-test.md](docs/03-h-bridge-test.md) (動作確認) |
-| 04 | PWMによる速度制御 (TCA0)。Sign-Magnitude と Lock-Antiphase の比較 | - | 未着手 | 未着手 |
-| 05 | 電流検出・エンコーダによるフィードバック制御 (PID)。速度制御から位置制御へ (エンコーダ付きの JGB37-520 を使う予定) | 未着手 | 未着手 | 未着手 |
+| 03 | Hブリッジ (ハーフブリッジ2組) と、モーターの正転・逆転・ブレーキ、PWM による速度制御 (Sign-Magnitude) | モーターを A と B の間につないで、正転・逆転・ブレーキを確認済み。基板 ([hardware](hardware/README.md)) でも正転・逆転を確認済み | [firmware/03-h-bridge](firmware/03-h-bridge) | [docs/03-h-bridge.md](docs/03-h-bridge.md)、[docs/03-h-bridge-test.md](docs/03-h-bridge-test.md) (動作確認) |
+| 04 | 電流検出・エンコーダによるフィードバック制御 (PID)。速度制御から位置制御へ (エンコーダ付きの JGB37-520 を使う予定) | 未着手 | 未着手 | 未着手 |
 
 回路構成の順序は予定であり、進めながら変更する可能性があります。
 
-540 や 775 のような大きなモーターは、このハーフブリッジ (2SK4017) では電流が足りません。MOSFET の強化と電流保護 (05) の後の発展として扱う予定です。
+540 や 775 のような大きなモーターは、このハーフブリッジ (2SK4017) では電流が足りません。MOSFET の強化と電流保護 (04) の後の発展として扱う予定です。
 
 ## 使用部品
 

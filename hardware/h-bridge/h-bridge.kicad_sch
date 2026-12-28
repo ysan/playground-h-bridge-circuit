@@ -3802,7 +3802,7 @@
 		)
 		(uuid "2c73d166-b5f5-5439-8d77-2c89dfa5ef4a")
 	)
-	(text "J5 1-4: ATtiny PA1/PA3/PA6/PA7 (inputs from sensors in 05)"
+	(text "J5 1-4: ATtiny PA1/PA3/PA6/PA7 (inputs from sensors)"
 		(exclude_from_sim no)
 		(at 147.32 118.11 0)
 		(effects
