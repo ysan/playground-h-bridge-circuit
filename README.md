@@ -7,9 +7,14 @@ DCモーター用のHブリッジ回路を自作し、ATtiny1604 (tinyAVR 0-seri
 オシロスコープで見た波形を一緒に読み解き、学びの記録として残しています。
 AI との対話で作った説明には、誤りが含まれる可能性があります。部品の定格などは、データシートで確かめてください。
 
-![ボリュームでデューティを変えたときの、中点 (黄) と HO (水色) の波形](docs/images/02/3-3-pot-mode.gif)
+| ブレッドボード | 基板 |
+|---|---|
+| ![ブレッドボードに組んだ Hブリッジ](docs/images/photos/breadboard.jpg) | ![組み立てた基板と 370 モーター](docs/images/photos/board-assembled.jpg) |
+| Hブリッジの最終形 ([03](docs/03-h-bridge.md)) | 同じ回路を基板にしたもの ([hardware](hardware/README.md)) |
 
-ボリュームを回して、PWM のデューティを変えたときの、ハーフブリッジの中点 (黄) と HO (水色) の波形です。モーターの速さも一緒に変わります ([02](docs/02-half-bridge-test.md) の 3-3、`v` コマンド)。
+![PWM のデューティを変えてモーターの速度を制御しているときの波形](docs/images/02/3-3-pot-mode.gif)
+
+PWM のデューティを可変にして、モーターの速度を制御しているときの波形です ([02](docs/02-half-bridge-test.md) の 3-3)。黄: 中点、水色: HO
 
 > 状態: 作成中。以下のロードマップに沿って順次追加します。
 
@@ -20,26 +25,26 @@ AI との対話で作った説明には、誤りが含まれる可能性があ�
 | 00 | 開発環境の確認 (LED点滅、UART、メモリ配置、オシロ) | - | [firmware/00-blink](firmware/00-blink)、[firmware/00-uart](firmware/00-uart) | [docs/00-setup.md](docs/00-setup.md)、[docs/00-uart.md](docs/00-uart.md)、[docs/00-memory-map.md](docs/00-memory-map.md)、[docs/00-oscilloscope.md](docs/00-oscilloscope.md) |
 | 01 | Hブリッジの基礎と、PWM・ADC の練習 (PA3 の LED のフェード、ボリュームの読み取り) | - | [firmware/01-pwm-led](firmware/01-pwm-led)、[firmware/01-pwm-led-intr](firmware/01-pwm-led-intr)、[firmware/01-adc-pot](firmware/01-adc-pot) | [docs/01-h-bridge-basics.md](docs/01-h-bridge-basics.md) |
 | 02 | ハーフブリッジ (IRS2003 + 2SK4017)。モーターを一方向に回す | 段階 3 (モーター) まで確認済み | [firmware/02-half-bridge](firmware/02-half-bridge) (段階 3 まで動作確認) | [docs/02-half-bridge.md](docs/02-half-bridge.md)、[docs/02-half-bridge-firmware.md](docs/02-half-bridge-firmware.md) (ファームウェアの作り)、[docs/02-half-bridge-test.md](docs/02-half-bridge-test.md) (動作確認) |
-| 03 | Hブリッジ (ハーフブリッジ2組) と、モーターの正転・逆転・ブレーキ | モーターを A と B の間につないで、正転・逆転・ブレーキを確認済み | [firmware/03-h-bridge](firmware/03-h-bridge) | [docs/03-h-bridge.md](docs/03-h-bridge.md)、[docs/03-h-bridge-test.md](docs/03-h-bridge-test.md) (動作確認) |
+| 03 | Hブリッジ (ハーフブリッジ2組) と、モーターの正転・逆転・ブレーキ | モーターを A と B の間につないで、正転・逆転・ブレーキを確認済み。基板 ([hardware](hardware/README.md)) でも正転・逆転を確認済み | [firmware/03-h-bridge](firmware/03-h-bridge) | [docs/03-h-bridge.md](docs/03-h-bridge.md)、[docs/03-h-bridge-test.md](docs/03-h-bridge-test.md) (動作確認) |
 | 04 | PWMによる速度制御 (TCA0)。Sign-Magnitude と Lock-Antiphase の比較 | - | 未着手 | 未着手 |
-| 05 | 電流検出・エンコーダによるフィードバック制御 (PID)。速度制御から位置制御へ (エンコーダ付きのモーターを別に用意する予定) | 未着手 | 未着手 | 未着手 |
+| 05 | 電流検出・エンコーダによるフィードバック制御 (PID)。速度制御から位置制御へ (エンコーダ付きの JGB37-520 を使う予定) | 未着手 | 未着手 | 未着手 |
 
 回路構成の順序は予定であり、進めながら変更する可能性があります。
 
-540 や 775 のような大きなモーターは、このハーフブリッジ (2SK4017、ブレッドボード) では電流が足りません。MOSFET の強化、基板化、電流保護 (05) の後の発展として扱う予定です。
+540 や 775 のような大きなモーターは、このハーフブリッジ (2SK4017) では電流が足りません。MOSFET の強化と電流保護 (05) の後の発展として扱う予定です。
 
 ## 使用部品
 
 | 部品 | 型番 | 用途 |
 |---|---|---|
-| マイコン | ATtiny1604 (SOIC-14、変換基板に実装) | 制御 |
-| ハーフブリッジゲートドライバ | IRS2003S (SOIC-8、変換基板を使用) | MOSFETの駆動。02 で1個、03 で2個 |
+| マイコン | ATtiny1604 (SOIC-14。ブレッドボードでは変換基板に実装) | 制御 |
+| ハーフブリッジゲートドライバ | IRS2003S (SOIC-8。ブレッドボードでは変換基板に実装) | MOSFETの駆動。02 で1個、03 で2個 |
 | Nch パワーMOSFET | 2SK4017(Q) (60V 5A、4V駆動) | スイッチ。02 で2個、03 で4個 |
 | ショットキーバリアダイオード | SBM245L (45V 2A) | ブートストラップ (D_boot) |
 | USBシリアル変換 | FT232RQ モジュール | UPDI書き込み、UART (printf) |
 | 電源 | 安定化電源 (30V 12A) | モーター電源・ゲート電源 (12V で使用) |
 | オシロスコープ | RIGOL DS1102Z-E (2チャンネル) | 波形の確認 ([docs/00-oscilloscope.md](docs/00-oscilloscope.md)) |
-| モーター | 25GA-370 (12V、200RPM の減速ギア付き。エンコーダなし) | 02 の段階 3 から使用 |
+| モーター | JGA25-370 (12V、200RPM の減速ギア付き。エンコーダなし) | 02 の段階 3 から使用 |
 | モーター | JGB37-520 (12V、333RPM の減速ギア付き。エンコーダ付き) | 03 の動作確認の 3-3 から使用 |
 
 IRS2003 は Infineon が新規設計に推奨していない品種で、2SK4017 も生産終了扱いの情報があります。
@@ -53,7 +58,7 @@ firmware/   ATtiny1604のファームウェア (テーマごとにディレク�
   common.mk   共通のビルド設定
   common/     共通の部品 (UART など)
 docs/       解説資料
-hardware/   回路図・基板データ (KiCad。[hardware/README.md](hardware/README.md))
+hardware/   回路図・基板データ (KiCad。説明は hardware/README.md)
 tools/      資料の図の生成と、オシロの画面の取り込みのスクリプト
 ```
 
@@ -98,7 +103,7 @@ docker exec avr-builder-dev make -C firmware/00-blink flash PORT=/host-dev/ttyUS
 
 ## 回路図と基板 (KiCad)
 
-`hardware/` に、KiCad で 03 の Hブリッジ (ハーフブリッジ2組と ATtiny1604) の回路図と基板を作っています。GUI はホストの KiCad 10.0.8 (Flatpak)、チェックや出力はコンテナの `kicad-cli` で行います。KiCad の作業 (回路図、基板の配置と配線 (アートワーク) など) は、全般を Claude Code に頼んで進めました。環境の作り方、作業の流れ、`make` のコマンドは、[hardware/README.md](hardware/README.md) にまとめています。
+`hardware/` に、KiCad で 03 の Hブリッジ (ハーフブリッジ2組と ATtiny1604) の回路図と基板を作り、JLCPCB で製造しました。GUI はホストの KiCad 10.0.8 (Flatpak)、チェックや出力はコンテナの `kicad-cli` で行います。KiCad の作業 (回路図、基板の配置と配線 (アートワーク) など) は、全般を Claude Code に頼んで進めました。環境の作り方、作業の流れ、`make` のコマンドは、[hardware/README.md](hardware/README.md) にまとめています。
 
 ## 注意
 
