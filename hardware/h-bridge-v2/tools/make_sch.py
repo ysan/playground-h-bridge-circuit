@@ -1,16 +1,17 @@
-# v1 の回路図 (h-bridge) から、v2 (h-bridge-v2) の回路図を作る
+# v1 の回路図 (h-bridge-v1) から、v2 (h-bridge-v2) の回路図を作る
 #   - 抵抗、セラミックコンデンサ、ダイオード、LED、レギュレータを表面実装に替える
 #   - ゲートドライバを IRS2007S に替える (足の並びは IRS2003 と同じ)
 #   - 測る場所のパッド (TP6〜TP21) を足す
 #   - 12V が来ると光る青い LED (D4、R15) を足す
 #   - R17 と並列に、初めからつながったはんだジャンパ JP2 を足す (R17 を付けるときに切る)
 #   - JLCPCB の部品番号を LCSC の欄に入れる (欄がない部品は、自分で付ける)
-# 使い方 (hardware/ で): python3 tools/make_v2_sch.py
+# 使い方 (hardware/ で): python3 h-bridge-v2/tools/make_sch.py
 # v2 の回路図を GUI で直した後は、上書きになるので使わない
-import os, re, shutil, uuid
+import os, re, shutil, sys, uuid
+sys.path.insert(0, "tools")   # 共通の道具 (sch_blocks.py)
 from sch_blocks import split, kind, ref, at, pts
 
-SRC, DST = "h-bridge", "h-bridge-v2"
+SRC, DST = "h-bridge-v1", "h-bridge-v2"
 NS = uuid.UUID("5b0d6a0e-6a0c-4c0f-9a55-2d1c7b1e0002")
 R = "Resistor_SMD:R_0603_1608Metric"
 C6 = "Capacitor_SMD:C_0603_1608Metric"
@@ -133,7 +134,7 @@ assert len(lamp) == 7, len(lamp)
 new += lamp
 # はんだジャンパ JP2 (ISENSE と GND の間)
 JX, JY = 101.6, 139.7
-sym = open("tools/v2_solder_jumper.txt").read().rstrip("\n").replace('(symbol "SolderJumper_2_Bridged"', '(symbol "Jumper:SolderJumper_2_Bridged"', 1)
+sym = open("h-bridge-v2/tools/solder_jumper.txt").read().rstrip("\n").replace('(symbol "SolderJumper_2_Bridged"', '(symbol "Jumper:SolderJumper_2_Bridged"', 1)
 sym = "\n".join("\t" + l for l in sym.split("\n"))
 i = next(i for i, b in enumerate(blocks) if b[0].startswith("\t(lib_symbols"))
 out[i] = out[i][:out[i].rindex("\n\t)")] + "\n" + sym + "\n\t)"
@@ -167,5 +168,5 @@ pro["net_settings"]["netclass_patterns"] += [{"netclass": "Power", "pattern": n}
 pro = json.dumps(pro, indent=2) + "\n"
 open(f"{DST}/{DST}.kicad_pro", "w").write(pro)
 shutil.copy(f"{SRC}/fp-lib-table", DST)
-shutil.copytree(f"{SRC}/{SRC}.pretty", f"{DST}/{SRC}.pretty", dirs_exist_ok=True)
+shutil.copytree(f"{SRC}/h-bridge.pretty", f"{DST}/h-bridge.pretty", dirs_exist_ok=True)
 print("wrote", DST)

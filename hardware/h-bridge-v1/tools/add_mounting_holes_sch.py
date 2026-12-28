@@ -1,5 +1,5 @@
 # 回路図に、取り付け穴 H1〜H4 (Mechanical:MountingHole、M3) を足す (コンテナの中で動かす)
-#   使い方: python3 tools/add_mounting_holes_sch.py h-bridge/h-bridge.kicad_sch
+#   使い方: python3 h-bridge-v1/tools/add_mounting_holes_sch.py h-bridge-v1/h-bridge-v1.kicad_sch
 # 穴の位置は、タミヤのユニバーサルプレート (3mm の穴、5mm 間隔) に合わせる (基板の側で決める)
 import re, sys, uuid
 
@@ -34,7 +34,7 @@ i = sch.index("(lib_symbols")
 j = i + len(block(sch, i)) - 1          # lib_symbols の閉じカッコ
 sch = sch[:j] + sym + "\n\t" + sch[j:]
 
-root = re.search(r'\(instances\s*\(project "h-bridge"\s*\(path "(/[^"]*)"', sch).group(1)
+root = re.search(r'\(instances\s*\(project "h-bridge-v1"\s*\(path "(/[^"]*)"', sch).group(1)
 
 
 def prop(name, value, x, y, hide):
@@ -71,7 +71,7 @@ for n, (x, y) in enumerate(POS, 1):
         + prop("Datasheet", "", x, y, True)
         + prop("Description", "Mounting Hole without connection", x, y, True)
         + f'''		(instances
-			(project "h-bridge"
+			(project "h-bridge-v1"
 				(path "{root}"
 					(reference "H{n}")
 					(unit 1)

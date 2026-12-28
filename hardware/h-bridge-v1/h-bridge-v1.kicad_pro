@@ -500,7 +500,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "h-bridge.kicad_pro",
+    "filename": "h-bridge-v1.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -708,8 +708,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "h-bridge.kicad_sch",
-        "name": "h-bridge",
+        "filename": "h-bridge-v1.kicad_sch",
+        "name": "h-bridge-v1",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ],

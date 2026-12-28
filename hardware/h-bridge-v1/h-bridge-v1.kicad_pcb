@@ -152,7 +152,7 @@
 		)
 		(path "/2b1dda70-a117-4f09-9aaf-4edf8f058046")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -263,7 +263,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/8d2c613f-2544-55ca-94e0-07eae5745195")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -454,7 +454,7 @@
 		)
 		(path "/1e93d3a0-ab87-520b-bfc1-9b1247d67ed8")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -617,7 +617,7 @@
 		)
 		(path "/e7f1c3db-8d09-447b-b022-8c684028defb")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -728,7 +728,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/3d2d4227-a789-5c79-ab9d-8a39ac0b9a70")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -940,7 +940,7 @@
 		)
 		(path "/2db471cb-0898-5736-b9cc-bd467172da6e")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1096,7 +1096,7 @@
 		(property ki_fp_filters "Pin* Test*")
 		(path "/859aadb4-5372-5591-b7cb-a5a765925d93")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1268,7 +1268,7 @@
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/cdf75b98-7c24-5790-98df-b9811a55fe8b")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1545,7 +1545,7 @@
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/a4fe8df3-6fc5-5290-85c4-749fbe88bb32")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1814,7 +1814,7 @@
 		(property ki_fp_filters "Pin* Test*")
 		(path "/7b5c1e42-5297-5549-9274-70d31adf8406")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1985,7 +1985,7 @@
 		)
 		(path "/b853d0b6-124f-51bd-a3e5-83fe6023b2e7")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2204,7 +2204,7 @@
 		)
 		(path "/756b5821-59e8-565b-900a-093f909289fd")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2367,7 +2367,7 @@
 		)
 		(path "/f5ba5da4-b80d-50c2-83c1-f98167580d8b")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2587,7 +2587,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/d1edf2bc-6467-5dd0-9842-477484433966")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2873,7 +2873,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/6ccb9541-065b-51a7-bbd5-0c4346eb91a6")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3066,7 +3066,7 @@
 		(property ki_fp_filters "Pin* Test*")
 		(path "/f315f886-0b64-565f-8d72-a869a4ca1df3")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3238,7 +3238,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/92243737-b656-5e6f-be4a-8e8faba1df70")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3438,7 +3438,7 @@
 		)
 		(path "/1e7d626c-b605-5de6-99fb-bb1a64e4d9ca")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3601,7 +3601,7 @@
 		)
 		(path "/b5bc9922-3c59-5b36-bafc-3cf57dedf64c")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3757,7 +3757,7 @@
 		(property ki_fp_filters "Pin* Test*")
 		(path "/7cd06e16-76a6-5b23-8207-004c55078cc3")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3929,7 +3929,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/f0c80772-38bb-5d95-96a5-c0ea1b6b13a6")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -4130,7 +4130,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/8849d8a9-81f1-5403-bf23-044c1a296548")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -4331,7 +4331,7 @@
 		(property ki_fp_filters "Jumper* TestPoint*3Pads* TestPoint*Bridge*")
 		(path "/a45ce386-4c61-5738-a811-fd6ad4857c16")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -4584,7 +4584,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/a353ae8a-6ebb-5af8-961b-372582769bd6")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -4785,7 +4785,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/721a5828-5dbe-51fc-88bd-d7d06f389d61")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -4976,7 +4976,7 @@
 		)
 		(path "/d4a0abab-17f3-57f6-9b21-8456e32421b2")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -5195,7 +5195,7 @@
 		)
 		(path "/200af2de-d82e-4a28-bb8c-321797d49d53")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -5298,7 +5298,7 @@
 		(property ki_fp_filters "Pin* Test*")
 		(path "/8c4dc0d6-d545-5706-8baf-643575a91df7")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -5470,7 +5470,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/81ac9b3f-bddc-5f76-9485-40ff8c2f094f")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -5662,7 +5662,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/46790f37-7d38-569a-8b04-c3ad9d1bc6fc")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -5854,7 +5854,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/a7342156-b217-545a-ac59-c00fb56e3f3b")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -6054,7 +6054,7 @@
 		)
 		(path "/9e138639-31b9-487d-afd5-6af13793621a")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6247,7 +6247,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/ca1a9e5d-3b5d-5490-a3d5-d7de8894ff38")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -6613,7 +6613,7 @@
 		)
 		(path "/a6a0bc72-9290-591a-b075-ecff9a70652f")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6777,7 +6777,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/6241b5fd-c46e-5995-8dc1-20f9cc7333bb")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -6977,7 +6977,7 @@
 		)
 		(path "/e00fee34-7dbb-5d80-9b97-e3378db57eea")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7141,7 +7141,7 @@
 		(property ki_fp_filters "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm*")
 		(path "/07dc8077-c8c5-58f4-93e4-39b9cbfd5d4f")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -7524,7 +7524,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/f921d454-c9a8-5663-a67b-27147fa9729d")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -7725,7 +7725,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/5c8f6a45-8e68-51a6-b4b2-a4b142cf3f6d")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -7925,7 +7925,7 @@
 		)
 		(path "/aa166bb8-2cc9-53b6-bedc-f0e4129e2a19")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8089,7 +8089,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/7f9ec477-cbe5-5494-9726-e39b33f780ea")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8273,7 +8273,7 @@
 		(property ki_fp_filters "Pin* Test*")
 		(path "/fabdd0d5-7d7b-53ed-a290-28800475a87f")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8445,7 +8445,7 @@
 		(property ki_fp_filters "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm*")
 		(path "/2c686fe7-b16f-57ec-8e0c-53b109618078")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8828,7 +8828,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/165ae360-f44f-5892-b294-8004c73d74f4")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -9020,7 +9020,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/18f5d2a1-c709-520d-af5d-debcf99dc95f")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -9262,7 +9262,7 @@
 		(property ki_fp_filters "SOIC*3.9x8.7mm*P1.27mm*")
 		(path "/79e9c1df-5c10-516c-8135-3ac5e13e2c1b")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -9704,7 +9704,7 @@
 		)
 		(path "/88c745ba-1a87-5d07-b4c1-ac2e3b60d62f")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -9923,7 +9923,7 @@
 		)
 		(path "/94ab3512-2a7f-4680-b6ae-7fd4f3e64392")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11278,7 +11278,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/d80142a1-4aca-58fc-94c0-9e2749a5bac7")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -11470,7 +11470,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/1080fdbd-f329-5ad0-833f-d7682a2113d6")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -11662,7 +11662,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/614d9c65-5ed1-5459-9881-de89923b3a7c")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -12029,7 +12029,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/312c41ec-09ea-5016-8118-e9fe872a2e3c")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -12221,7 +12221,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/d32f8b84-af0a-52bc-ae6f-f1b0169c7176")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -12485,7 +12485,7 @@
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/5fe84db0-eee9-57d8-84e4-8556d1e198f4")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -12762,7 +12762,7 @@
 		(property ki_fp_filters "CP_*")
 		(path "/dce33ced-75ca-57af-83b6-4abccd49ac6a")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -14124,7 +14124,7 @@
 		)
 		(path "/04c0d5ff-26c2-428e-8907-0857f5d5cf1c")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -14227,7 +14227,7 @@
 		(property ki_fp_filters "TO?92*")
 		(path "/d910fc8e-19d9-50ba-b00c-fed4b046b743")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -14463,7 +14463,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/67858ade-ac5d-5cb9-adf8-51cbf38e14dd")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -14654,7 +14654,7 @@
 		(property ki_fp_filters "SW*DPDT*")
 		(path "/ef50b94d-a1fc-545d-a30d-1c6c66406162")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -14855,7 +14855,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/9f122440-8d12-5852-8f75-20aa595e566d")
 		(sheetname "/")
-		(sheetfile "h-bridge.kicad_sch")
+		(sheetfile "h-bridge-v1.kicad_sch")
 		(units
 			(unit
 				(name "A")

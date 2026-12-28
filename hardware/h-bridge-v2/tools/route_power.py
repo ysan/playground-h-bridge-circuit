@@ -1,5 +1,5 @@
 # v2 の太い線 (+12V、モーター、ISENSE) を引く。KiCad のコンテナの中で動かす
-# 使い方: python3 tools/route_v2_power.py <基板>
+# 使い方: python3 h-bridge-v2/tools/route_power.py <基板>
 # 座標は、基板の左上を (0, 0) とした mm。B は A の鏡うつし (x → 65 - x)
 import sys, pcbnew
 F = sys.argv[1]

@@ -10,7 +10,7 @@ AI との対話で作った説明には、誤りが含まれる可能性があ�
 | ブレッドボード | 基板 |
 |---|---|
 | ![ブレッドボードに組んだ Hブリッジ](docs/images/photos/breadboard.jpg) | ![組み立てた基板と 370 モーター](docs/images/photos/board-assembled.jpg) |
-| Hブリッジの最終形 ([03](docs/03-h-bridge.md)) | 同じ回路を基板にしたもの ([hardware](hardware/README.md)) |
+| Hブリッジの最終形 ([03](docs/03-h-bridge.md)) | 同じ回路を基板にしたもの ([v1](hardware/h-bridge-v1/README.md)) |
 
 ![PWM のデューティを変えてモーターの速度を制御しているときの波形](docs/images/02/3-3-pot-mode.gif)
 
@@ -25,7 +25,7 @@ PWM のデューティを可変にして、モーターの速度を制御して�
 | 00 | 開発環境の確認 (LED点滅、UART、メモリ配置、オシロ) | - | [firmware/00-blink](firmware/00-blink)、[firmware/00-uart](firmware/00-uart) | [docs/00-setup.md](docs/00-setup.md)、[docs/00-uart.md](docs/00-uart.md)、[docs/00-memory-map.md](docs/00-memory-map.md)、[docs/00-oscilloscope.md](docs/00-oscilloscope.md) |
 | 01 | Hブリッジの基礎と、PWM・ADC の練習 (PA3 の LED のフェード、ボリュームの読み取り) | - | [firmware/01-pwm-led](firmware/01-pwm-led)、[firmware/01-pwm-led-intr](firmware/01-pwm-led-intr)、[firmware/01-adc-pot](firmware/01-adc-pot) | [docs/01-h-bridge-basics.md](docs/01-h-bridge-basics.md) |
 | 02 | ハーフブリッジ (IRS2003 + 2SK4017)。モーターを一方向に回す | 段階 3 (モーター) まで確認済み | [firmware/02-half-bridge](firmware/02-half-bridge) (段階 3 まで動作確認) | [docs/02-half-bridge.md](docs/02-half-bridge.md)、[docs/02-half-bridge-firmware.md](docs/02-half-bridge-firmware.md) (ファームウェアの作り)、[docs/02-half-bridge-test.md](docs/02-half-bridge-test.md) (動作確認) |
-| 03 | Hブリッジ (ハーフブリッジ2組) と、モーターの正転・逆転・ブレーキ、PWM による速度制御 (Sign-Magnitude) | モーターを A と B の間につないで、正転・逆転・ブレーキを確認済み。基板 ([hardware](hardware/README.md)) でも正転・逆転を確認済み | [firmware/03-h-bridge](firmware/03-h-bridge) | [docs/03-h-bridge.md](docs/03-h-bridge.md)、[docs/03-h-bridge-test.md](docs/03-h-bridge-test.md) (動作確認) |
+| 03 | Hブリッジ (ハーフブリッジ2組) と、モーターの正転・逆転・ブレーキ、PWM による速度制御 (Sign-Magnitude) | モーターを A と B の間につないで、正転・逆転・ブレーキを確認済み。基板 ([v1](hardware/h-bridge-v1/README.md)) でも正転・逆転を確認済み | [firmware/03-h-bridge](firmware/03-h-bridge) | [docs/03-h-bridge.md](docs/03-h-bridge.md)、[docs/03-h-bridge-test.md](docs/03-h-bridge-test.md) (動作確認) |
 | 04 | 電流検出・エンコーダによるフィードバック制御 (PID)。速度制御から位置制御へ (エンコーダ付きの JGB37-520 を使う予定) | 未着手 | 未着手 | 未着手 |
 
 回路構成の順序は予定であり、進めながら変更する可能性があります。
@@ -103,6 +103,8 @@ docker exec avr-builder-dev make -C firmware/00-blink flash PORT=/host-dev/ttyUS
 ## 回路図と基板 (KiCad)
 
 `hardware/` に、KiCad で 03 の Hブリッジ (ハーフブリッジ2組と ATtiny1604) の回路図と基板を作り、JLCPCB で製造しました。GUI はホストの KiCad 10.0.8 (Flatpak)、チェックや出力はコンテナの `kicad-cli` で行います。KiCad の作業 (回路図、基板の配置と配線 (アートワーク) など) は、全般を Claude Code に頼んで進めました。環境の作り方、作業の流れ、`make` のコマンドは、[hardware/README.md](hardware/README.md) にまとめています。
+
+同じ回路を表面実装の部品で小さくまとめ直した v2 (65 x 55mm) も設計しています (未注文)。基板ごとの説明は [v1](hardware/h-bridge-v1/README.md)、[v2](hardware/h-bridge-v2/README.md) にあります。
 
 ## 注意
 

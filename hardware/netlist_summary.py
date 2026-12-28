@@ -1,6 +1,6 @@
 """KiCad のネットリスト (kicadsexpr 形式) を読み、ネットごとに、つながっている部品のピンを1行で並べる。
 
-使い方: python3 netlist_summary.py out/h-bridge.net
+使い方: python3 netlist_summary.py out/h-bridge-v1.net
 出力の例: /HIN_A  3  R5.1 U1.2(PA4) U2.2(HIN)
 """
 import re

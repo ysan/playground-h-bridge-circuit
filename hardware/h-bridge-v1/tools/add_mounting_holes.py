@@ -40,7 +40,7 @@ for ref, (x, y) in HOLES.items():
     fp.SetPosition(pt(x, y))
     fp.SetPath(pcbnew.KIID_PATH("/" + uuids[ref]))
     fp.SetSheetname("/")
-    fp.SetSheetfile("h-bridge.kicad_sch")
+    fp.SetSheetfile("h-bridge-v1.kicad_sch")
     fp.Reference().SetVisible(False)
     b.Add(fp)
 

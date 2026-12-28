@@ -1,5 +1,5 @@
 # v2 の基板に、部品とシルクを並べる (配線はしない)。kicad-cli のコンテナの中の Python (pcbnew) で動かす
-# 使い方: python3 tools/make_v2_board.py <ネットリスト> <出力.kicad_pcb>
+# 使い方: python3 h-bridge-v2/tools/make_board.py <ネットリスト> <出力.kicad_pcb>
 # 座標は、基板の左上を (0, 0) とした mm。部品は外形 (コートヤード) の中心で置く
 import re, sys
 import pcbnew
@@ -109,5 +109,5 @@ def text(s, x, y, size=1.0, rot=0, layer=pcbnew.F_SilkS, bold=False, left=False)
     if layer == pcbnew.B_SilkS: t.SetMirrored(True)
     if left: t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
     b.Add(t)
-exec(open("tools/v2_silk.py").read())
+exec(open("h-bridge-v2/tools/silk.py").read())
 b.Save(sys.argv[2])

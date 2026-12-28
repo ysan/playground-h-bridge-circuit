@@ -1,5 +1,5 @@
 # 試し: コピーの基板 (out/auto/) で、部品を少し直し、Power の線を引き、裏を GND のベタにする
-# 使い方 (コンテナの中、out/auto で): python3 route_power_trial.py h-bridge.kicad_pcb
+# 使い方 (コンテナの中、out/auto で): python3 route_power_trial.py h-bridge-v1.kicad_pcb
 import sys, pcbnew
 
 F = sys.argv[1]
@@ -33,7 +33,7 @@ def add_fp(ref, name, value, sym_uuid, nets):
     f.SetFPID(pcbnew.LIB_ID("Capacitor_THT", name))
     f.SetReference(ref); f.SetValue(value)
     f.SetPath(pcbnew.KIID_PATH("/" + sym_uuid))
-    f.SetSheetname("/"); f.SetSheetfile("h-bridge.kicad_sch")
+    f.SetSheetname("/"); f.SetSheetfile("h-bridge-v1.kicad_sch")
     b.Add(f); FPS[ref] = f
     for n, nn in nets.items():
         f.FindPadByNumber(n).SetNet(net(nn))

@@ -1,6 +1,6 @@
 # 基板と回路図の画像に、番号の印を重ねる (ホストの Python + Pillow で動かす)
 #   使い方: make images   (hardware/ で。書き出しのあと、このスクリプトを動かす)
-#           python3 tools/board_images.py gate-a   (1 枚だけ作り直す)
+#           python3 h-bridge-v1/tools/board_images.py gate-a   (1 枚だけ作り直す)
 # 印の位置は、基板や回路図の座標 (mm) で書く。基板や回路図を直したら、make images で描き直す
 import sys
 from PIL import Image, ImageDraw, ImageFont
@@ -199,7 +199,7 @@ def build(name, cfg):
         a = to_px(at)
         d.ellipse([a[0] - r, a[1] - r, a[0] + r, a[1] + r], fill=col[0] if col else mark, outline=text, width=2)
         d.text(a, str(n), fill=text, font=font(round(r * (1.2 if n < 10 else 1.0))), anchor="mm")
-    out = f"images/{name}.png"
+    out = f"h-bridge-v1/images/{name}.png"
     img.convert("RGB").save(out, optimize=True)
     print("wrote", out, img.size)
 

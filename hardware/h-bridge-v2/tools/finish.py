@@ -1,5 +1,5 @@
 # Freerouting の結果を読み込み、表の GND のベタと、表と裏をつなぐビアを足す
-# 使い方: python3 tools/finish_v2.py <基板> <.ses>
+# 使い方: python3 h-bridge-v2/tools/finish.py <基板> <.ses>
 import sys, pcbnew
 b = pcbnew.LoadBoard(sys.argv[1]); mm = pcbnew.FromMM
 assert pcbnew.ImportSpecctraSES(b, sys.argv[2])
