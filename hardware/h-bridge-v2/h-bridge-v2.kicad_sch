@@ -7512,7 +7512,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 49.53 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -7535,17 +7535,6 @@
 			)
 		)
 		(property "Description" ""
-			(at 49.53 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C21190"
 			(at 49.53 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -15470,7 +15459,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.1u 50V"
+		(property "Value" "0.1u"
 			(at 60.96 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15481,7 +15470,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 58.42 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -15504,17 +15493,6 @@
 			)
 		)
 		(property "Description" ""
-			(at 58.42 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C14663"
 			(at 58.42 138.43 0)
 			(hide yes)
 			(show_name no)
