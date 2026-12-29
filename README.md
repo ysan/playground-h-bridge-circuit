@@ -104,6 +104,10 @@ docker exec avr-builder-dev make -C firmware/00-blink flash PORT=/host-dev/ttyUS
 
 `hardware/` に、KiCad で 03 の Hブリッジ (ハーフブリッジ2組と ATtiny1604) の回路図と基板を作り、JLCPCB で製造しました。GUI はホストの KiCad 10.0.8 (Flatpak)、チェックや出力はコンテナの `kicad-cli` で行います。KiCad の作業 (回路図、基板の配置と配線 (アートワーク) など) は、全般を Claude Code に頼んで進めました。環境の作り方、作業の流れ、`make` のコマンドは、[hardware/README.md](hardware/README.md) にまとめています。
 
+<img src="docs/images/photos/board-bare.jpg" width="480" alt="JLCPCB から届いた v1 の基板 (部品を付ける前)">
+
+JLCPCB から届いた v1 の基板です (部品を付ける前)。
+
 同じ回路を表面実装の部品で小さくまとめ直した v2 (65 x 55mm) も設計しています (未注文)。基板ごとの説明は [v1](hardware/h-bridge-v1/README.md)、[v2](hardware/h-bridge-v2/README.md) にあります。
 
 ## 注意
