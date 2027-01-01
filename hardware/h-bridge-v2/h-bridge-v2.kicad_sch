@@ -8966,7 +8966,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C72043"
+		(property "LCSC" "C2986059"
 			(at 138.43 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -14471,7 +14471,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
+		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline_Wide"
 			(at 134.62 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -14494,17 +14494,6 @@
 			)
 		)
 		(property "Description" ""
-			(at 134.62 251.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C42738"
 			(at 134.62 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -17638,7 +17627,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C72041"
+		(property "LCSC" "C2986058"
 			(at 138.43 223.52 0)
 			(hide yes)
 			(show_name no)

@@ -93,6 +93,7 @@ v1 を作ったときの流れです。v2 は、配置と配線もスクリプ�
 | `make gerber` | DRC のあと、ガーバー (7 層) とドリル (PTH、NPTH) を出し、zip にまとめる | `out/gerber/`、`out/h-bridge-v1-gerber.zip` |
 | `make gerber-check` | ガーバーを、KiCad とは別の道具 (gerbv) で絵にする | `out/gerbv/top.png`、`out/gerbv/bottom.png` |
 | `make bom` | 部品表。値とフットプリントが同じ部品を 1 行にまとめる | `h-bridge-v1/bom.csv` (git に入れる) |
+| `make jlc PROJECT=h-bridge-v2` | JLCPCB に組み立ててもらうときの部品表と、部品の位置。回路図の `LCSC` の欄に番号がある部品だけが入る | `out/h-bridge-v2-jlc-bom.csv`、`out/h-bridge-v2-jlc-cpl.csv` |
 | `make images` | v1 の README の画像に番号の印を付けて作る (`h-bridge-v1/tools/board_images.py`。ホストの ImageMagick と Pillow を使う) | `h-bridge-v1/images/*.png` |
 | `make clean` | `out/` を消す | |
 

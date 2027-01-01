@@ -1,5 +1,5 @@
 # v1 の回路図 (h-bridge-v1) から、v2 (h-bridge-v2) の回路図を作る
-#   - 抵抗、セラミックコンデンサ、ダイオード、LED、レギュレータを表面実装に替える (電流検出のフィルタ R18、C12 は足つきのまま)
+#   - 抵抗、セラミックコンデンサ、ダイオード、LED を表面実装に替える (電流検出のフィルタ R18、C12 と、レギュレータ U4 は足つきのまま)
 #   - ゲートドライバを IRS2007S に替える (足の並びは IRS2003 と同じ)
 #   - 測る場所のパッド (TP6〜TP21) を足す
 #   - 12V が来ると光る青い LED (D4、R15) を足す
@@ -33,14 +33,14 @@ put("C4 C6 C8 C9 C11 C14", "0.1u 50V", C6, "C14663")
 put("C1 C2 C10", "1u 50V", C8, "C28323")
 put("C3 C5", "10u 50V", C12, "C13585")
 put("D1 D2 D5", "SS34", "Diode_SMD:D_SMA", "C8678")
-put("D3", "LED green", "LED_SMD:LED_0603_1608Metric", "C72043")
+put("D3", "LED green", "LED_SMD:LED_0603_1608Metric", "C2986059")
 put("U1", "ATtiny1604-SS", "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm", "C614830")
 put("U2 U3", "IRS2007S", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "C538240")
 put("C7 C13", "100u 25V", "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm", None)   # 大きいものに替えられるように 8mm 用
-put("U4", "L78L05", "Package_TO_SOT_SMD:SOT-89-3", "C42738")
+put("U4", "L78L05", "Package_TO_SOT_THT:TO-92_Inline_Wide", None)   # v1 と同じ足つき。足の間隔は 2.54mm に広げる
 
 # 12V の表示灯: D3 のまわりを写して、12V と GND の間に置く (写す元: 新しい番号、値、LCSC)
-LAMP = {"R14": ("R15", "10k", "C25804"), "D3": ("D4", "LED blue", "C72041"), "#PWR004": ("#PWR062", None, None)}
+LAMP = {"R14": ("R15", "10k", "C25804"), "D3": ("D4", "LED blue", "C2986058"), "#PWR004": ("#PWR062", None, None)}
 LAMP_WIRES = [[(121.92, 81.28), (124.46, 81.28)], [(132.08, 81.28), (134.62, 81.28)], [(142.24, 81.28), (144.78, 81.28)]]
 LAMP_DY = 142.24
 

@@ -24,4 +24,4 @@
 "TP1,TP2,TP3,TP4,TP5","TestPoint","TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm","5"
 "U1","ATtiny1604-SS","Package_SO:SOIC-14_3.9x8.7mm_P1.27mm","1"
 "U2,U3","IRS2007S","Package_SO:SOIC-8_3.9x4.9mm_P1.27mm","2"
-"U4","L78L05","Package_TO_SOT_SMD:SOT-89-3","1"
+"U4","L78L05","Package_TO_SOT_THT:TO-92_Inline_Wide","1"

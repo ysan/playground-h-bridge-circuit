@@ -9,6 +9,7 @@
 #   make gerber   基板の工場に送るファイル (ガーバー、ドリル) を out/gerber/ に出し、zip にまとめる
 #   make gerber-check  ガーバーを、KiCad とは別の道具 (gerbv) で絵にする。out/gerbv/ に表と裏の PNG
 #   make bom      部品表 (値とフットプリントが同じ部品をまとめる) を <名前>/bom.csv に出す (git に入れる)
+#   make jlc      JLCPCB の組み立てに送る部品表と位置のファイルを out/<名前>-jlc-bom.csv、-jlc-cpl.csv に出す (v2 用)
 #   make images   v1 の資料の画像 (番号の印つき) を h-bridge-v1/images/ に作る。ホストの magick と Pillow を使う
 #   make clean    out/ を消す
 #
@@ -28,7 +29,7 @@ OUT := out
 # コンテナの中のユーザーは uid 1000 なので、ホストの uid が 1000 なら、出力のファイルの持ち主もそろう。
 KICAD_CLI := docker run --rm -v "$(CURDIR)":/work:Z -w /work $(KICAD_IMAGE) kicad-cli
 
-.PHONY: erc pdf netlist upgrade drc gerber gerber-check bom images clean
+.PHONY: erc pdf netlist upgrade drc gerber gerber-check bom jlc images clean
 
 $(OUT):
 	mkdir -p $(OUT)
@@ -82,6 +83,13 @@ bom:
 	$(KICAD_CLI) sch export bom --fields 'Reference,Value,Footprint,$${QUANTITY}' \
 	  --labels 'Refs,Value,Footprint,Qty' --group-by 'Value,Footprint' --ref-range-delimiter '' \
 	  -o $(PROJECT)/bom.csv $(SCH)
+
+# JLCPCB に組み立ててもらうときの部品表と位置。回路図の LCSC の欄に番号がある部品だけが対象
+jlc: | $(OUT)
+	$(KICAD_CLI) sch export bom --fields 'Reference,Value,Footprint,LCSC' --labels 'Ref,Value,Footprint,LCSC' \
+	  -o $(OUT)/$(PROJECT)-parts.csv $(SCH)
+	$(KICAD_CLI) pcb export pos --format csv --units mm --side both -o $(OUT)/$(PROJECT)-pos.csv $(PCB)
+	python3 tools/jlc_files.py $(OUT)/$(PROJECT)-parts.csv $(OUT)/$(PROJECT)-pos.csv $(OUT)/$(PROJECT)-jlc
 
 upgrade:
 	$(KICAD_CLI) sch upgrade $(SCH)
