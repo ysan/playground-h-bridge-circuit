@@ -108,7 +108,7 @@ docker exec avr-builder-dev make -C firmware/00-blink flash PORT=/host-dev/ttyUS
 
 JLCPCB から届いた v1 の基板です (部品を付ける前)。
 
-同じ回路を表面実装の部品で小さくまとめ直した v2 (65 x 55mm) も設計しています (未注文)。基板ごとの説明は [v1](hardware/h-bridge-v1/README.md)、[v2](hardware/h-bridge-v2/README.md) にあります。
+同じ回路を表面実装の部品で小さくまとめ直した v2 (65 x 55mm) も設計し、JLCPCB に注文しました (2027-01-01。届くのを待っています)。基板ごとの説明は [v1](hardware/h-bridge-v1/README.md)、[v2](hardware/h-bridge-v2/README.md) にあります。
 
 ## 注意
 
